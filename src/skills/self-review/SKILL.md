@@ -1,13 +1,13 @@
 ---
 name: self-review
-description: Use when self-review or targeted artifact quality review is requested, or material acceptance risks remain; never force defects or revisions.
+description: Use when self-review is requested or material artifact risks need review beyond an existing specialist workflow.
 ---
 
 # Self-review
 
 ## Relevance gate
 
-**Use for** requested self-review, quality checks, or material acceptance risks in a reviewable artifact. Not for unrelated redesign, issue quotas, or ceremonial fault-finding. If irrelevant, **stop here**; do not load procedures. If evidence or target is missing, state the limitation rather than guessing.
+**Use for** requested self-review or material artifact risks not covered by a specialist. Not for unrelated redesign or forced findings. If irrelevant or redundant without an explicit request, **stop here**; do not load procedures. Reuse specialist checks in requested self-review. If evidence or target is missing, state the limitation rather than guessing.
 
 ## Essential contract
 

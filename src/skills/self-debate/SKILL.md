@@ -1,13 +1,13 @@
 ---
 name: self-debate
-description: Use when self-debate is requested or consequential decisions have plausible competing perspectives or trade-offs; never manufacture opposition.
+description: Use when self-debate is requested or material disagreement needs analysis beyond the active workflow.
 ---
 
 # Self-debate
 
 ## Relevance gate
 
-**Use for** requested self-debate or a material decision with plausible competing claims, values, or approaches. Not for routine facts or performative disagreement. If irrelevant, **stop here**; do not stage positions.
+**Use for** requested self-debate or material competing claims, values, or approaches not settled by the active workflow. If irrelevant or redundant without an explicit request, **stop here**; do not stage positions.
 
 ## Essential contract
 

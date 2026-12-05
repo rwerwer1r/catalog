@@ -42,6 +42,18 @@ When upgrading from a revision with lowercase directory indexes or root-level Sk
 
 These are path-breaking changes for consumers of the former supporting paths; there are no implicit redirects or installations. Update inbound links and validate at a pinned revision, or retain the previous pin until migration is approved.
 
+## Retired overlapping assets
+
+| Former source | Replacement |
+| --- | --- |
+| `src/rules/change-review.md` | [Software review](../../src/skills/software-review/SKILL.md) |
+| `src/rules/technical-writing.md` | [Documentation authoring](../../src/skills/documentation-authoring/SKILL.md) |
+| `src/agents/change-reviewer.md` | Software review, with an explicitly assigned role when delegation or independent review is required |
+
+The repository workflow Rule retains shared authority, scope, and safety constraints. Task procedures belong to the applicable Skill. These replacements change asset kinds; update consumer discovery or bindings rather than treating them as drop-in files. Preserve required local Rules and role permissions. For delegated review, assign the repository, candidate revision, intended behavior, and read-only review scope; review alone grants no edit, merge, or deployment authority. A Skill does not spawn an independent reviewer.
+
+Remove redundant local copies only after verifying the replacement in the target runtime. There is no complete consumer inventory. Consumers that need the former entrypoints can retain their reviewed pin (for example, `ce0102387091765d696b3e2897be0ce68802b3e8`) until an authorized migration is verified.
+
 ## Evidence
 
 Use [asset lifecycle](asset-lifecycle.md) and [agent verification](../agents/verification.md) to distinguish package validity, behavioral tests and authorized consumer integration.

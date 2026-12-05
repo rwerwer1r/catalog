@@ -1,13 +1,13 @@
 ---
 name: repository-readiness
-description: Use before a development task to assess repository setup, runtime, tests, and CI; not for implementation or deployment.
+description: Use when task readiness is uncertain or a repository readiness assessment is requested.
 ---
 
 # Repository readiness
 
 ## Relevance gate
 
-**Use for** task-specific readiness and evidenced setup gaps. **Do not use for** implementation, deployment, installation, or unrelated reviews. If irrelevant, **stop here**.
+**Use for** requested readiness or uncertain prerequisites; not implementation, deployment or installation. If irrelevant or already established without a new question, **stop here**.
 
 ## Safety and authority
 
