@@ -1,20 +1,21 @@
 ---
 name: development-principles
-description: Use when designing, implementing, debugging, refactoring, or reviewing software changes to prevent AI-generated complexity and unverified behavior.
+description: Use when making software engineering decisions to prevent unnecessary complexity, shallow fixes, and unverified outcomes.
 ---
 
 # Development principles
 
 ## Relevance gate
 
-Use for software engineering decisions. For unrelated work, stop here. Respect local contracts, conventions, and approval boundaries. Start from actual requirements and existing code.
+Use for engineering judgment during software work. For unrelated work, stop here. Local contracts and explicit authority take precedence.
 
 ## Principles
 
-- **Solve the real problem.** Trace behavior and ownership. Reproduce defects when feasible; repair the responsible invariant rather than mask symptoms with retries, defaults, or swallowed exceptions. If fixes keep failing, test the underlying assumption.
-- **Design the model first.** Make domain rules, state transitions, and ownership explicit. Use types and established boundaries to prevent invalid states rather than scattered defensive branches. Handle legitimate failure states; preserve security and compatibility contracts.
-- **Keep the change necessary.** Reuse standard mechanisms. Remove proven obsolete paths before adding layers when authorized. Justify abstractions, dependencies, configuration, and shims by present requirements. Favor a cohesive solution over a merely small diff; do not redesign unrelated code.
-- **Make code easy to follow.** Keep related behavior together; minimize indirection and mutable scope. Use domain names. Comments should explain non-obvious intent or constraints, not repeat code.
-- **Prove the outcome.** Verify the affected observable behavior with relevant tests or reproduction. Do not weaken assertions to obtain a pass or confuse a successful build with behavioral proof.
+- **Start with the outcome.** Identify the user or caller need and what observation establishes success. Favor a complete useful path over speculative features.
+- **Own each invariant once.** Shape data, types, transitions, and boundaries around the domain. Validate at trust boundaries; avoid redundant internal guards where invariants hold. Separate mutable ownership before adding coordination. Make retryable operations safe to repeat when needed.
+- **Fix the origin.** Find where behavior first diverges from its contract. Test assumptions that repeatedly fail. Handle legitimate failures; do not conceal defects with permissive defaults, swallowed errors, or unmotivated retries.
+- **Keep the design necessary.** Reuse native facilities and established abstractions. Remove proven obsolete paths when permitted. Justify new layers, dependencies, options, and shims by current requirements. Do not trade a worse architecture for a smaller diff.
+- **Reduce reader effort.** Keep related behavior together, limit indirection and mutation, and derive redundant facts rather than synchronize them. Preserve comments explaining constraints or intent. Prefer enforceable invariants to repeated advice.
+- **Verify the outcome.** Sequence changes around observable checks; derive expected results independently. Keep changes with supported benefit. Builds and confident reports alone are not behavioral evidence.
 
-Apply only principles that change a decision, not a mandatory checklist. Use existing workflows for planning and review. Report consequential decisions, actual checks and remaining uncertainty. Stop when acceptance is supported and further changes have no material benefit.
+Apply only principles that change a decision. Avoid ritual or unrelated cleanup. Report consequential choices, actual evidence, and unknowns.

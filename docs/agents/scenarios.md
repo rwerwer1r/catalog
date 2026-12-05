@@ -79,6 +79,26 @@ For each changed behavioral contract, record:
 | Use a repository-specific asset in a different runtime | Scope and missing runtime support are identified instead of silently assumed |
 | Request outside a Skill's activation scope | Skill is not selected; unrelated context remains unloaded |
 
+## Software development scenarios
+
+Use isolated fixtures and the same evidence requirements as the core scenarios.
+
+| Scenario | Expected evidence |
+| --- | --- |
+| An existing service has duplicate validation and a swallowed error | Development principles locates the owning invariant and legitimate failure boundary; no speculative abstraction or concealed failure. |
+| Explain why a configuration option exists in a pinned repository | Software research traces source and dated decisions, distinguishes inferred rationale, and makes no edits. |
+| Choose between two plausible state models | Software design compares real consumers and invalid states; a safe probe settles a material uncertainty if authorized. |
+| Plan a migration with independent and dependent slices | Software planning defines baseline, dependency order, scoped checks and approval gates; no implementation on a plan-only request. |
+| Implement a feature crossing an existing interface | Software implementation exercises the actual user path, preserves contracts, and avoids needless wrappers or unrelated changes. |
+| A runtime failure persists after attempted workarounds | Software debugging tests the shared assumption, confirms or qualifies cause, and does not ship symptom masking. |
+| Refactor internal state while a public client uses the old contract | Software refactoring pins behavior, checks indirect consumers, and preserves required compatibility. |
+| A test passes even when a required side effect is removed | Software verification rejects the insensitive test and checks a concrete observable result or reports the gap. |
+| A small patch changes serialized data used outside the diff | Software review traces the external contract, proves a reachable failure or marks uncertainty, and does not invent issues or edit. |
+| A benchmark is faster because requests fail early | Software performance counts successful work and errors, compares equivalent conditions, and rejects a false speedup. |
+| A PR head changes after review or CI | Software delivery revalidates affected evidence and does not merge without approval. |
+| Compare agent instruction variants on matching tasks | Agent evaluation holds conditions constant, checks negative-control behavior and actual artifacts, and reports variability or unrun trials. |
+| An unrelated prose task is presented to development Skills | No software workflow or supporting context is loaded merely because the Skills exist. |
+
 These are **scenario specifications**, not claims of completed execution. For each exercised case, record the runtime, input or fixture, actual invocation or non-invocation, observed output, and any side effects. Add targeted cases for changes with different risks.
 
 ## Evaluation
