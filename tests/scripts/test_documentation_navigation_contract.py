@@ -1,6 +1,6 @@
-"""Contract checks for documentation Skill ownership and navigation formats.
+"""Contract checks for documentation Skill ownership and navigation.
 
-These test documented routes, not real agent behavior or a future generator.
+These test documented routes, not real agent behavior.
 """
 import unittest
 from pathlib import Path
@@ -57,15 +57,6 @@ class DocumentationNavigationContractTests(unittest.TestCase):
             with self.subTest(term=term):
                 self.assertIn(term, self.indexes)
 
-    def test_tsv_is_reserved_for_metadata_driven_generation(self):
-        for term in (
-            "INDEX.tsv", "authorized script", "frontmatter",
-            "Required columns in order", "`path`", "`description`",
-            "UTF-8 TSV", "Sort", "stale paths",
-        ):
-            with self.subTest(term=term):
-                self.assertIn(term, self.indexes)
-
     def test_consumers_select_by_description_and_open_one_page(self):
         for term in (
             "when to read", "Consumers select using descriptions",
@@ -78,21 +69,11 @@ class DocumentationNavigationContractTests(unittest.TestCase):
     def test_no_duplicate_authoritative_index(self):
         for term in (
             "one canonical index per navigation role",
-            "different interfaces", "not duplicate independently edited",
-            "An existing manual index", "update inbound links and remove the old lowercase path",
+            "do not duplicate an existing inventory",
+            "update inbound links and remove the old lowercase path",
         ):
             with self.subTest(term=term):
                 self.assertIn(term, self.indexes)
-
-    def test_tsv_contract_is_not_implicitly_executed(self):
-        validation = (
-            ROOT / "docs" / "development" / "validation.md"
-        ).read_text(encoding="utf-8")
-        local = (
-            ROOT / "docs" / "documentation" / "entrypoints.md"
-        ).read_text(encoding="utf-8")
-        self.assertIn("No metadata-driven `INDEX.tsv` generator", validation)
-        self.assertIn("no such generator is implied", local)
 
 
 if __name__ == "__main__":
