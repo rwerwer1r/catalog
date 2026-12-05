@@ -1,20 +1,17 @@
 ---
 name: software-research
-description: Use when investigating how software works, why decisions were made, or whether technical alternatives fit a stated problem.
+description: Use when answering how software works, why it was designed that way, or a technical question about external technology.
 ---
 
 # Software research
 
 ## Relevance gate
 
-Use for a bounded technical question or decision. For implementation or unrelated research, stop here. Research does not authorize edits, new dependencies, or production probes.
+Use for an evidence-backed technical answer. For a defect diagnosis or choosing a new architecture as the primary task, stop here. Research alone grants no edit or production-probe authority.
 
-## Procedure
+- For how: trace the actual entrypoint, data flow, owners and outputs at the relevant revision. Read only callers, tests or dependencies needed to answer.
+- For why: find the decision's introduction and material revisions in commits, reviews or decision records. Do not present a plausible motive as recorded intent.
+- For external choices: inspect applicable specifications, upstream source and versions; compare against the real consumer constraints. Verify links and relevant claims.
+- When a missing fact changes the answer, use the smallest authorized isolated observation that separates the alternatives. Do not survey unrelated technologies or repeat valid research.
 
-1. State the question, target revision, scope, and decision it supports. Identify evidence that would distinguish plausible answers.
-2. Inspect relevant entrypoints, data flow, ownership, callers, and tests. Follow indirect contracts when they matter. For rationale, read dated decisions, commits, reviews, and issues; do not infer authors' intentions from code alone.
-3. For external claims, prefer official specifications, maintained upstream source, and the relevant version. Distinguish supported contracts from implementation details. Confirm examples apply to the target.
-4. Resolve consequential uncertainty with the smallest authorized safe probe or comparison. Compare observations with predictions. State inaccessible evidence and search scope; missing results do not establish absence by themselves.
-5. Answer directly or recommend a bounded option, comparing only material alternatives, compatibility, and trade-offs. Stop when further evidence is unlikely to change the decision.
-
-Return source locations or links and revisions, observed facts, inferences, open questions, and the next useful decision. Never invent sources, motives, or results.
+Answer the question first. Give evidence paths or links, material uncertainty and a recommendation only when called for. Stop when additional evidence cannot change the answer.

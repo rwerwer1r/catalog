@@ -1,20 +1,18 @@
 ---
 name: software-delivery
-description: Use when preparing a software pull request, checking merge readiness, or delivering an approved release or handoff.
+description: Use when preparing a PR, checking merge readiness, or carrying out a specifically approved software release.
 ---
 
 # Software delivery
 
 ## Relevance gate
 
-Use for a concrete delivery task or status check. For coding, investigation, or unrelated maintenance, stop here. Preparing or reviewing a change does not authorize merge, force-push, deployment, or release.
+Use for delivery of a defined software change. For status alone, read the live state and stop here. Preparing or reviewing a change is not approval to merge, force-push, deploy or release.
 
-## Procedure
+Verify the target account, branch, base, head and existing PR. Inspect the actual diff; group reviewable changes in meaningful order without rewriting history unless approved. Explain goal, scope, material trade-offs, consumer effects and current verification. Include migration or rollback only when relevant; keep unfinished work a draft.
 
-1. Confirm owner, destination, base, head, intended outcome, working state, and authority. Reconcile existing PRs and dependencies; keep unrelated work out.
-2. Inspect the real diff and consumer impact. Organize reviewable changes in meaningful order. Update relevant usage, migration, rollback, and verification information without duplicating canonical documents. Keep unresolved work a draft or identify the gap.
-3. Report checks and findings against the exact revision. Reconcile comments by evidence; address only authorized material defects. Distinguish a broken check, flake, blocked environment, and behavior failure. Do not disable gates or rerun blindly.
-4. Recheck live base/head, approvals, conflicts, required CI, and relevant verification before consequential actions. Changed patches or environments invalidate affected evidence; repeat only checks no longer supported. Preserve independent sign-off requirements.
-5. Execute only the approved delivery action when gates hold. Confirm remote state. Otherwise report ready, blocked, or needs review with the next action.
+Adjudicate review comments against evidence. Distinguish product defects, broken checks, flakes and environment blockers; do not rerun blindly, loosen gates or turn review into unrelated work.
 
-Return goal, scope, consequential choices, impact, verified revision and checks, unresolved risk, and actual delivery status. Preserve a usable resume point when interrupted.
+Before a permitted delivery action, recheck live base/head, dependencies, conflicts, approvals and required checks. Repeat evidence invalidated by new code or environment only. Honor required independent sign-off. Execute only the authorized action, then verify remote state.
+
+Return the link, exact tested revision, actual checks and remaining blocker or next action. If interrupted, preserve the minimal state needed to resume.

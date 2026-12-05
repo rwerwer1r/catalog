@@ -1,20 +1,18 @@
 ---
 name: software-performance
-description: Use when diagnosing a measured software slowdown, comparing performance alternatives, or implementing a targeted optimization.
+description: Use when a software workload needs a performance diagnosis, comparison, or targeted optimization.
 ---
 
 # Software performance
 
 ## Relevance gate
 
-Use for a performance question with a concrete workload or suspected bottleneck. For general feature work or unmeasured cleanup, stop here. Obtain approval for costly or production experiments.
+Use for a concrete performance question. For unmeasured cleanup or ordinary feature work, stop here. Obtain approval for costly or production experiments.
 
-## Procedure
+Choose a representative workload, metric, decision threshold and correctness check. Measure a baseline; confirm work actually completes and count errors or omitted effects. Check cache, warm-up, concurrency and other environment differences.
 
-1. Define the user-relevant workload, metric, baseline revision, acceptance threshold, and correctness guard. Capture actual baseline behavior before changing code; report if the problem cannot be reproduced.
-2. Use a profile, trace, or counters to identify the limiting mechanism. Confirm successful work occurred inside the timed interval. Check errors, warm-up, caching, workload size, concurrency, and environment differences.
-3. Consider removing wasted work, avoiding repetition, improving access patterns, or scheduling before adding caches, parallelism, or lower-level complexity. Tie changes to measured causes and preserve correctness and resource limits.
-4. If authorized, change one material factor at a time. Repeat comparable measurements, control run order, report sample count and variability, and separate instrumented diagnosis from timing. Check the representative end-to-end path; a local win may not matter.
-5. Keep changes with supported benefit or an explicit trade-off. If noise obscures the effect, call it inconclusive. Stop when the goal is met or further experiments are not justified; do not change the metric to claim success.
+Use a profile, trace or counters to identify the real limiter; do not optimize a suspected hot path on source inspection alone. Check whether the claimed gain is plausible given the cost of the changed work. Prefer removing unnecessary work, avoiding repetition and better data access before introducing complexity.
 
-Return workload, measured limiter, baseline and comparison, spread and errors, correctness checks, and uncertainty.
+Change one material factor at a time if authorized. Compare equivalent runs, control order and repeat when variation could change the decision. Keep instrumented diagnosis separate from timing. Verify the user-relevant path and resource trade-offs, not only a microbenchmark.
+
+Report baseline, result, work/error counts, limiter, sample count and variability, plus correctness. Label ballparks or noisy differences as such. Keep only justified gains; stop when the target is met or further trials are not worthwhile.

@@ -1,20 +1,18 @@
 ---
 name: agent-evaluation
-description: Use when assessing whether an agent Skill, prompt, instruction set, or execution strategy improves real task outcomes.
+description: Use when measuring whether an agent instruction, Skill, or execution strategy improves task outcomes.
 ---
 
 # Agent evaluation
 
 ## Relevance gate
 
-Use for an empirical agent-behavior question. For static asset review, ordinary software tests, or unrelated work, stop here. Do not install assets, spend resources, or read private transcripts without authorization.
+Use for a decision about measured agent behavior. For static review or ordinary software testing, stop here. Do not incur unapproved cost or access private logs.
 
-## Procedure
+Freeze the baseline, candidate, tasks, outcome checks and decision threshold. Include an unrelated task if over-activation is a risk. Match prompts, inputs, runtime, tools and permissions; isolate variants and prevent access to scoring hints or other runs.
 
-1. Define the decision, baseline, candidate, representative tasks, failure cases, and acceptance criteria before running. Prefer observable artifacts and deterministic probes. Include a negative-control task if unwanted activation or context cost matters.
-2. Match fixtures, instructions, tools, model or runtime, and permissions except for the intended variable. Isolate runs and prevent access to other candidates, answers, or hidden scoring information.
-3. Run a cheap pilot. If resources permit and variability matters, repeat trials. Measure task success, regressions, context and tool cost, and safety; longer output is not evidence of better work.
-4. Score artifacts against declared criteria. Use blinded comparison and independent assessment for judgment-sensitive cases when genuinely available. Verify actual invocation, context use, and effects from permissible evidence rather than self-report.
-5. Report observations, spread, failures, contamination, missing checks, and the supported decision. Compare a minimal candidate with the baseline when instructions may be redundant. Recommend changes only when benefit justifies their cost.
+Pilot cheaply; repeat only when stochastic variation could change the decision. Grade real artifacts with deterministic probes first; blind subjective comparisons where practical. Confirm actual Skill invocation, context reads and effects using permissible evidence. Do not infer compliance from self-report.
 
-Do not claim empirical success from authored scenarios, static validators, or hypothetical agents.
+Compare success and regressions alongside available input/output and reasoning-token usage, routing reads, tool calls, latency and cost. Label missing metrics; length is a proxy, not measured inference cost. Test removing a clause or route when its cost matters and its value is uncertain.
+
+Report observed scores, variation, leaks or failures, resource use and the decision supported. Do not claim independence or empirical benefit from a static check or an authored scenario.

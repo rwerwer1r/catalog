@@ -1,20 +1,18 @@
 ---
 name: software-verification
-description: Use when designing or executing software tests, regression checks, runtime verification, or invariant checks for a concrete contract.
+description: Use when a software behavior, regression, test, or invariant needs evidence beyond a general review.
 ---
 
 # Software verification
 
 ## Relevance gate
 
-Use for a specific verification question. For general review, benchmarking as the primary goal, or unrelated evaluation, stop here. Verify only authorized artifacts and environments; never change product behavior to make a check pass.
+Use for a specific software verification claim or a requested test. For review as the primary task, a performance measurement, or agent evaluation, stop here. Never alter requirements to obtain a pass.
 
-## Procedure
+Pin the artifact and relevant environment. Test the contract through the nearest meaningful interface; derive expected results independently and inspect important effects, not just exit codes. A good behavioral test fails when behavior breaks and survives an internal rewrite. Show sensitivity on the original defect or a safe broken variant where practical.
 
-1. Pin revision, intended behavior, environment, and claims. Choose checks that reach the affected interface and important state or external effects. Reuse existing tools.
-2. Derive expected results from the contract, not the implementation. Exercise decision-relevant success, failure, and boundaries. When practical, demonstrate that a regression check fails against the original or deliberately broken behavior in an isolated fixture.
-3. Prefer real integration at the appropriate boundary to mocks of the code being verified. Use safe test data, isolated state, and reliable cleanup. For visual equivalence, pin comparable inputs, environment, and baseline before edits.
-4. For risky invariants, concurrency, or broad input spaces, consider generated cases or formal checks when they add evidence. Establish correspondence to actual code, bounds, assumptions, and check sensitivity. A model result covers only its stated scope.
-5. Run meaningful checks; confirm the work and effects occurred. Distinguish product defects from invalid or stale verification. Never relax assertions or baselines to hide failure.
+Reuse local test facilities. Use real components at the boundary under test and mocks only where an external dependency warrants isolation. Use safe state and cleanup. For visual parity, compare pinned baselines under equivalent conditions.
 
-Return revision, method, expected and observed results, reproducible evidence, and pass, fail, inconclusive, or not-run status per claim.
+Use generated inputs or formal checks only for important invariants that ordinary examples cannot settle. Check that the model matches the code; state bounds, assumptions and counterexamples. If a repeated proof gap needs a small reproducible harness, validate it before relying on it.
+
+Report actual outcomes per claim: pass, fail, inconclusive or not run, with reproducible evidence. Distinguish bad tests, unavailable prerequisites and product defects. Do not weaken assertions, models or baselines to hide failures.

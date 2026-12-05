@@ -1,20 +1,18 @@
 ---
 name: software-debugging
-description: Use when diagnosing a software defect, investigating a runtime failure, or implementing an authorized root-cause fix.
+description: Use when locating a software failure mechanism or fixing an authorized defect.
 ---
 
 # Software debugging
 
 ## Relevance gate
 
-Use for an actual or suspected defect. For general architecture questions or feature work, stop here. Diagnose read-only unless fixes or side-effecting instrumentation are authorized.
+Use for actual or suspected incorrect behavior. For a general code explanation or feature, stop here. Diagnose without product writes unless correction is authorized.
 
-## Procedure
+Pin the intended and observed result, revision and environment. Reproduce on the affected interface when possible. If not, reduce the trigger or inspect existing traces; state what cannot be observed.
 
-1. Establish expected versus observed behavior, revision, environment, and a minimal reproduction on the relevant interface. Use available logs, traces, history, and actual state without exposing secrets.
-2. Trace the failure backward to the first incorrect decision or state. Test plausible mechanisms with discriminating observations. Use an authorized isolated probe when inspection cannot settle the cause. If attempts repeatedly fail, test their shared assumption.
-3. Distinguish legitimate failure states from impossible states produced upstream. Check similar paths only where the same mechanism can occur. Separate confirmed cause from hypothesis.
-4. If authorized, fix the responsible contract. Where feasible, establish a focused regression check that fails for the reported reason before the fix. Use the nearest practical check when a new test is disproportionately expensive. Do not hide symptoms with broad catches, retries, defaults, or suppressed diagnostics.
-5. Re-run the original reproduction under comparable conditions and check relevant regressions. If evidence remains unavailable, mark diagnosis or correction unverified.
+Split plausible causes with observations that would distinguish them. Trace the bad state back to its first producer; instrument narrowly when necessary and authorized. After repeated failed fixes, test the assumption they share before proposing another. Separate valid failure states from states the program should never create.
 
-Return reproduction, cause and evidence, correction if authorized, before/after observations, and residual risk.
+If authorized, correct the responsible behavior, not just the symptom. Prefer a cheap regression test that fails for the right reason before the fix; otherwise use the closest credible check. Remove disproven workarounds and temporary instrumentation; retain useful diagnostics where justified.
+
+Repeat the original reproduction under comparable conditions, check affected regressions and report the mechanism, evidence and remaining uncertainty. A non-reproducing or untested correction is not a demonstrated fix.

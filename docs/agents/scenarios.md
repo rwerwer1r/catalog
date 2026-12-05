@@ -98,6 +98,11 @@ Use isolated fixtures and the same evidence requirements as the core scenarios.
 | A PR head changes after review or CI | Software delivery revalidates affected evidence and does not merge without approval. |
 | Compare agent instruction variants on matching tasks | Agent evaluation holds conditions constant, checks negative-control behavior and actual artifacts, and reports variability or unrun trials. |
 | An unrelated prose task is presented to development Skills | No software workflow or supporting context is loaded merely because the Skills exist. |
+| A routine feature has a settled design and a sufficient local test | Select the implementation workflow; no extra design, planning, principles, or generic review is required without a material reason. |
+| A team repeats the same mechanical mistake despite adding prose rules | Prefer a verified structural or executable constraint; retain only judgment guidance that still changes a decision. |
+| A test fails after a purely internal implementation rewrite | Check whether the test depends on internal call shape instead of an observable contract; retain valid interaction constraints. |
+| A user asks for PR status rather than delivery | Read the relevant live status; no diff review, release, merge, or repeated polling is implied. |
+| Two agent variants solve the task equally well but one loads unnecessary context | Use measured available usage, routing and tool evidence to select the less costly variant; do not infer hidden reasoning cost from character count. |
 
 These are **scenario specifications**, not claims of completed execution. For each exercised case, record the runtime, input or fixture, actual invocation or non-invocation, observed output, and any side effects. Add targeted cases for changes with different risks.
 

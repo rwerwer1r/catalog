@@ -1,20 +1,18 @@
 ---
 name: software-review
-description: Use when reviewing a software diff, pull request, design change, or completed implementation for defects and unnecessary complexity.
+description: Use when reviewing a software diff, PR, or technical design for concrete defects and avoidable complexity.
 ---
 
 # Software review
 
 ## Relevance gate
 
-Use for a bounded software change review, including self-review. For implementation, unrelated artifact review, or a status-only request, stop here. Review does not authorize fixes or merge.
+Use for code-specific review. For status-only queries, unrelated artifact reviews or implementation, stop here. If a general review already frames this task, add only distinct engineering checks; do not repeat it. Review alone grants no edit or merge authority.
 
-## Procedure
+Pin the base, candidate and intended behavior. Inspect the diff and follow affected consumers. Check indirect contracts (storage, wire formats, configuration, dependency versions and lifecycle) when relevant.
 
-1. Pin base and candidate, intended behavior, changed paths, and contracts. Inspect the real diff.
-2. Follow changes to actual callers and consumers. Look beyond symbols when contracts cross storage, serialization, configuration, concurrency, dependency versions, or lifecycle boundaries. Prioritize plausible correctness, security, data, compatibility, and verification failures.
-3. Identify assumptions on which safety depends. Attempt a focused disproof through source, a reachable counterexample, or authorized execution. Look for redundant ownership, needless abstraction, misleading comments, symptom guards, and insensitive tests. Retain structural findings only when they have concrete consequences.
-4. Challenge each candidate: is the trigger reachable, is a contract violated, and would the correction help? Combine common causes. Separate defects, evidence-backed risks, and untested questions. Zero actionable findings is a valid result.
-5. If independent review is needed and available, give reviewers the same scoped artifact and check their claims. Never call successive author passes independent. Revalidate evidence invalidated by a later change.
+Identify the facts the change must rely on to be safe. Try to disprove them using source and reachable paths; run a small authorized reproducer when it can resolve uncertainty. Inspect security, data, compatibility, needless layers and insensitive tests where they could affect acceptance.
 
-Return findings with location, trigger, impact, evidence, and correction or check. State reviewed scope and unrun checks. Do not invent issues or demand stylistic churn.
+Retain a finding only with a reachable failure or concrete violated constraint, impact and evidence. Separate unresolved risks from defects. Reject style-only churn and merge duplicate causes. Seek independent review only if warranted and available; verify its claims and do not mislabel self-review.
+
+Report actionable findings with locations, triggers and a focused correction or check. State tested and untested scope. Zero findings is valid. Recheck affected evidence at a changed revision, not the entire review by default.

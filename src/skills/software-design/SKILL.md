@@ -1,20 +1,18 @@
 ---
 name: software-design
-description: Use when choosing or revising software architecture, domain models, interfaces, or module boundaries before implementation.
+description: Use when selecting a software architecture, interface, state model, or module boundary that is not already settled.
 ---
 
 # Software design
 
 ## Relevance gate
 
-Use when the shape of a change is undecided. For a known mechanical edit or implementation of an accepted design, stop here. Design is not implementation authorization.
+Use for requested design or unresolved structural choices. For mechanical edits or an accepted shape, stop here. Design does not authorize production edits.
 
-## Procedure
+Start with the user or caller experience, real access patterns and constraints. Sketch how a caller uses the proposed interface, including result and failure semantics, before implementing it. Name data ownership and invariants; select types, structures and boundaries that remove invalid states instead of adding guards.
 
-1. Ground the design in the user outcome, actual callers, current architecture, data shapes, invariants, platform contracts, and compatibility limits. Separate requirements from accidents of the current implementation.
-2. Describe intended usage first: interfaces, representative inputs and results, ownership, and failure semantics. Choose structures and transitions that prevent invalid combinations and redundant coordination.
-3. Compare the simplest viable design with a material alternative only where uncertainty exists. Weigh reader effort, demonstrated extension needs, migration, and operational risk. Prefer existing standard mechanisms; do not add a layer merely to follow a pattern.
-4. Where an experiment can resolve a choice, run an authorized isolated prototype or narrow probe. Keep it disposable; compare results on the relevant surface. Experimental code is not production architecture by default.
-5. Define the chosen contract, module boundaries, migration constraints, and acceptance evidence. Identify product and irreversible decisions that require approval.
+For an unfamiliar or consequential shape, compare the simplest viable alternatives as if the new requirement were known from the start. Count added indirection, shared state, compatibility cost and real consumer needs. Do not redesign unrelated code.
 
-Return the design, rationale, material rejected alternatives, unresolved decisions, and verification plan. Keep sketches and documents proportional to the decision.
+If a cheap experiment can decide the choice, test competing shapes in isolation with the same relevant workload or interaction; discard prototype code unless it meets production requirements. Skip experiments when the answer is already supported.
+
+Return the chosen contract, material trade-off, acceptance check and migration implications. Leave unresolved product preferences and irreversible choices to the authorized decision maker.

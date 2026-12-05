@@ -1,20 +1,18 @@
 ---
 name: software-implementation
-description: Use when adding or changing a software feature with an established goal and authorized implementation scope.
+description: Use when implementing an authorized new or changed software feature; not for defect repair or behavior-preserving refactors.
 ---
 
 # Software implementation
 
 ## Relevance gate
 
-Use for authorized implementation of intended behavior. For investigation, review-only work, an isolated defect, or behavior-preserving restructuring, stop here. Confirm local instructions, permissions, and revision.
+Use for authorized feature behavior. For investigation, review-only work, defect repair or structural-only changes, stop here. Follow the target contracts.
 
-## Procedure
+Trace the existing user path and pin its intended new result and preserved behavior. Settle material interface and ownership choices before coding.
 
-1. Trace the affected user or caller path. State acceptance and surrounding behavior to preserve. Resolve consequential interface and state-ownership questions before writing logic.
-2. Choose the smallest complete path from public input to observable result. Reuse established facilities. Keep one authoritative representation; avoid placeholders, speculative extension points, duplicated fallbacks, and unjustified dependencies.
-3. Identify meaningful verification. Follow local test-first requirements. Where a focused executable assertion is feasible, establish its pre-change result; otherwise record the baseline and limits without constructing a needless test system.
-4. Implement coherent, checkable increments. Update real callers, schemas, configuration, and docs only where their contracts change. Remove superseded internal paths only after confirming consumers and authority; preserve external compatibility.
-5. Exercise the intended interface, relevant failures, and effects. Inspect the real diff for scope expansion. Discard speculative edits that do not help acceptance.
+Build the smallest complete path through real callers and the existing platform. Keep data authoritative in one place; avoid unused extension points, placeholder success, duplicated fallbacks and unrelated cleanup. For repeated mechanical edits, validate a small deterministic transformation before applying it more widely.
 
-Return consumer impact, material decisions, checks and actual results, and remaining limits. Compilation, mock success, or partial wiring alone does not prove a completed feature.
+Use the nearest meaningful check; honor test-first requirements and capture a useful pre-change result when feasible. Deliver checkable slices, exercising each affected interface rather than merely compiling. Update actual consumers, configuration and docs when their contracts change; retire only proven obsolete paths within authority.
+
+Inspect the final diff and exercise the requested outcome, important failure cases and effects. Remove unsuccessful speculative edits. Report the actual results and gaps, not an implementation inventory or a completion claim based on mocks.
