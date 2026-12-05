@@ -7,7 +7,7 @@ description: Use when a software behavior, regression, test, or invariant needs 
 
 ## Relevance gate
 
-Use for a specific software verification claim or a requested test. For review as the primary task, a performance measurement, or agent evaluation, stop here. Never alter requirements to obtain a pass.
+Use for a requested test or a software proof that needs its own procedure. For a routine check already covered by the active workflow, performance measurement, or agent evaluation, stop here. Never alter requirements to obtain a pass.
 
 Pin the artifact and relevant environment. Test the contract through the nearest meaningful interface; derive expected results independently and inspect important effects, not just exit codes. A good behavioral test fails when behavior breaks and survives an internal rewrite. Show sensitivity on the original defect or a safe broken variant where practical.
 

@@ -7,7 +7,7 @@ description: Use when preparing a PR, checking merge readiness, or carrying out 
 
 ## Relevance gate
 
-Use for delivery of a defined software change. For status alone, read the live state and stop here. Preparing or reviewing a change is not approval to merge, force-push, deploy or release.
+Use for delivery of a defined software change. For status alone, read the relevant live state once and stop here; for unrelated work, stop here. Preparing or reviewing a change is not approval to merge, force-push, deploy or release.
 
 Verify the target account, branch, base, head and existing PR. Inspect the actual diff; group reviewable changes in meaningful order without rewriting history unless approved. Explain goal, scope, material trade-offs, consumer effects and current verification. Include migration or rollback only when relevant; keep unfinished work a draft.
 

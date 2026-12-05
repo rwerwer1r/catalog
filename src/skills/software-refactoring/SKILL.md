@@ -15,4 +15,4 @@ Name what the new structure removes: repeated decisions, unclear ownership, avoi
 
 Move coherent slices with their checks. Find callers through real interfaces, configuration and serialized data where applicable. Migrate internal callers and retire the old path together when safe; preserve required external compatibility and rollout constraints.
 
-Compare the relevant before/after behavior, inspect the resulting structure and reject a reshape that merely relocates complexity. Report the simplification, equivalence evidence and any unverified behavior. Lint, type checks and fewer lines alone do not prove equivalence.
+Compare the relevant before/after behavior, inspect the resulting structure and reject a reshape that merely relocates complexity. Report the simplification, equivalence evidence and any unverified behavior. Defer risky restructuring when the preservation claim cannot be checked. Lint, type checks and fewer lines alone do not prove equivalence.

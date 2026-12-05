@@ -13,6 +13,6 @@ Pin the base, candidate and intended behavior. Inspect the diff and follow affec
 
 Identify the facts the change must rely on to be safe. Try to disprove them using source and reachable paths; run a small authorized reproducer when it can resolve uncertainty. Inspect security, data, compatibility, needless layers and insensitive tests where they could affect acceptance.
 
-Retain a finding only with a reachable failure or concrete violated constraint, impact and evidence. Separate unresolved risks from defects. Reject style-only churn and merge duplicate causes. Seek independent review only if warranted and available; verify its claims and do not mislabel self-review.
+Retain a finding only with a reachable failure or concrete violated constraint, impact and evidence. Separate unresolved risks from defects. Reject style-only churn and merge duplicate causes. Use independent review when required or materially useful; verify its claims and report if a required independent reviewer is unavailable. Do not mislabel self-review.
 
 Report actionable findings with locations, triggers and a focused correction or check. State tested and untested scope. Zero findings is valid. Recheck affected evidence at a changed revision, not the entire review by default.

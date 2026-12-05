@@ -13,6 +13,6 @@ Start with the user or caller experience, real access patterns and constraints. 
 
 For an unfamiliar or consequential shape, compare the simplest viable alternatives as if the new requirement were known from the start. Count added indirection, shared state, compatibility cost and real consumer needs. Do not redesign unrelated code.
 
-If a cheap experiment can decide the choice, test competing shapes in isolation with the same relevant workload or interaction; discard prototype code unless it meets production requirements. Skip experiments when the answer is already supported.
+If a cheap experiment can decide the choice, test competing shapes in isolation with the same relevant workload or interaction; treat the prototype as evidence, not production code. Reuse it only after separate production acceptance. Skip experiments when the answer is already supported.
 
 Return the chosen contract, material trade-off, acceptance check and migration implications. Leave unresolved product preferences and irreversible choices to the authorized decision maker.

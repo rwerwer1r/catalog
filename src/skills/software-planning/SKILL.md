@@ -11,7 +11,7 @@ Use for a requested plan or material sequencing risk. For a routine edit without
 
 Reuse the chosen outcome and design; resolve only uncertainties that could invalidate the sequence. List blocking prerequisites and order work so costly unknowns become observable early.
 
-Each material unit has a bounded change, expected effect and check. Capture a baseline before moving behavior. Keep units independently verifiable where practical; an authorized migration may use explicit reversible checkpoints rather than accumulating temporary shims.
+Each material unit names a bounded change, expected effect, check and failure response. Place baseline checks before behavior changes. Use independently verifiable units where practical; for an authorized migration, specify isolated reversible transition points and final verification rather than accumulating temporary shims.
 
 Parallelize only when the outputs can be owned independently and the gain exceeds coordination cost. Keep tightly coupled work with one owner. Include compatibility, rollout and rollback gates only where they matter.
 

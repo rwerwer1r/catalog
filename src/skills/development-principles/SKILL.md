@@ -7,7 +7,7 @@ description: Use when engineering trade-offs require judgment about design, comp
 
 ## Relevance gate
 
-Use for requested principles or consequential engineering judgment. If routine work or the active workflow already settles the decision, stop here. Follow local contracts and authority.
+Use for requested principles or consequential engineering judgment. For routine work with no open judgment call, stop here unless explicitly requested. Follow local contracts and authority.
 
 ## Principles
 
@@ -16,6 +16,6 @@ Use for requested principles or consequential engineering judgment. If routine w
 - Find the first broken invariant. Test the shared premise of repeated failed fixes. Handle legitimate errors; do not silence symptoms.
 - Subtract before expanding. Prefer native mechanisms and the design that would naturally accommodate the requirement from the start. Keep simple code simple; require a present reason for layers, dependencies and compatibility shims.
 - Reduce the reader's path and hidden state. Preserve comments explaining real constraints. Enforce recurring mechanical mistakes in structure, types or checks before adding instructions.
-- Prove the intended effect. Use a checkable outcome and the cheapest discriminating evidence. For costly repeated work, prefer a small rerunnable tool over manual repetition. Keep changes only when they help.
+- Prove the intended effect. Use a checkable outcome and the cheapest discriminating evidence. Use a small rerunnable tool when it reduces the cost or risk of nontrivial work. Keep changes only when they help.
 
-Apply only decision-changing principles. Proceed on authorized reversible choices; reserve consequential product or irreversible decisions for approval.
+Reuse established facts; expand context or delegate only for a decision-changing gap. Apply only relevant principles. Proceed on authorized reversible choices; reserve consequential product or irreversible decisions for approval.
