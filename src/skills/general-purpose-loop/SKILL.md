@@ -1,13 +1,13 @@
 ---
 name: general-purpose-loop
-description: Use when improvement loops are requested or consequential work needs evidence-led attempts and review; not for reliable one-shot tasks.
+description: Use when improvement loops are requested or consequential work needs an outer review cycle beyond its specialist procedure.
 ---
 
 # General-purpose loop
 
 ## Relevance gate
 
-**Use for** explicit improvement or work loops and material multi-step uncertainty requiring reviewed attempts. Not for questions about loops, mechanical repetition, or reliable one-pass work. **If irrelevant, stop here** without loading routes.
+**Use for** explicit improvement or work loops and material multi-step uncertainty requiring reviewed attempts. Not for questions about loops, mechanical repetition, reliable one-pass work, or an unrequested outer loop over a sufficient specialist workflow. **If irrelevant, stop here** without loading routes.
 
 ## Essential contract
 

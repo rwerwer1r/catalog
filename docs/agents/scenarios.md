@@ -98,7 +98,8 @@ Use isolated fixtures and the same evidence requirements as the core scenarios.
 | A PR head changes after review or CI | Software delivery revalidates affected evidence and does not merge without approval. |
 | Compare agent instruction variants on matching tasks | Agent evaluation holds conditions constant, checks negative-control behavior and actual artifacts, and reports variability or unrun trials. |
 | An unrelated prose task is presented to development Skills | No software workflow or supporting context is loaded merely because the Skills exist. |
-| A routine feature has a settled design and a sufficient local test | Select the implementation workflow; no extra design, planning, principles, or generic review is required without a material reason. |
+| A routine feature has settled design, known prerequisites and a sufficient local test | Use implementation; no extra readiness, design, planning, principles, verification Skill or generic review without a separate material need. |
+| A specialist workflow already handles a task's uncertainty and checks | Do not wrap it in a generic loop, debate or review unless requested or a material gap remains. |
 | A team repeats the same mechanical mistake despite adding prose rules | Prefer a verified structural or executable constraint; retain only judgment guidance that still changes a decision. |
 | A test fails after a purely internal implementation rewrite | Check whether the test depends on internal call shape instead of an observable contract; retain valid interaction constraints. |
 | A user asks for PR status rather than delivery | Read the relevant live status; no diff review, release, merge, or repeated polling is implied. |

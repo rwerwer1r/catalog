@@ -3,7 +3,7 @@
 ## Software development
 
 - [Development principles](development-principles/SKILL.md) — resolve engineering trade-offs; not a prerequisite to every task.
-- [Repository readiness](repository-readiness/SKILL.md) — check task-specific setup and execution prerequisites.
+- [Repository readiness](repository-readiness/SKILL.md) — assess unresolved task-specific prerequisites.
 - [Software research](software-research/SKILL.md) — answer a technical question from evidence; no product changes.
 - [Software design](software-design/SKILL.md) — settle the shape of an uncertain change before implementation.
 - [Software planning](software-planning/SKILL.md) — order checkable work units after the direction is known.
@@ -18,8 +18,8 @@
 ## General methods
 
 - [General-purpose loop](general-purpose-loop/SKILL.md) — coordinate requested or consequential improvement cycles; reuse specialist workflows.
-- [Self-debate](self-debate/SKILL.md) — weigh genuine competing perspectives.
-- [Self-review](self-review/SKILL.md) — review artifacts across relevant criteria when a specialist review does not suffice.
+- [Self-debate](self-debate/SKILL.md) — resolve genuine disagreements not settled by the active workflow.
+- [Self-review](self-review/SKILL.md) — frame requested self-review or uncovered artifact risks.
 
 ## Agent and document assets
 

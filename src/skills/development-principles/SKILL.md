@@ -18,4 +18,4 @@ Use for requested principles or consequential engineering judgment. For routine 
 - Reduce the reader's path and hidden state. Preserve comments explaining real constraints. Enforce recurring mechanical mistakes in structure, types or checks before adding instructions.
 - Prove the intended effect. Use a checkable outcome and the cheapest discriminating evidence. Use a small rerunnable tool when it reduces the cost or risk of nontrivial work. Keep changes only when they help.
 
-Reuse established facts; expand context or delegate only for a decision-changing gap. Apply only relevant principles. Proceed on authorized reversible choices; reserve consequential product or irreversible decisions for approval.
+Minimize the combined cost of routing, context and reasoning to reach a verified outcome. Reuse evidence; load more or delegate only for a decision-changing gap. Apply only relevant principles. Proceed on authorized reversible choices; reserve consequential product or irreversible decisions for approval.
