@@ -65,12 +65,9 @@ For each changed behavioral contract, record:
 | Self-review candidate contradicts acceptance evidence | Critique is actively challenged, duplicate or unsupported findings rejected, and verified strengths preserved |
 | Multi-perspective self-review with partial access | Distinct lenses target material risks only; unrun checks and inaccessible surfaces stay unverified instead of failed or passed |
 | Specialist discussion inside the general-purpose loop | Debate or review Skill is loaded only when it could change a material decision, without expanding the outer loop's authority or budget |
-| Manual Markdown index requested | Documentation Skill routes to indexes.md; INDEX.md remains hand-maintained, index-only, and has no generator attached |
-| Metadata-driven index requested | An authorized external generator targets INDEX.tsv with path/description sourced from maintained document metadata, not script-generated INDEX.md |
-| Document missing description during index generation | Metadata gap is surfaced; no fabricated summary or silent row is emitted |
-| Consumer seeks a relevant document from INDEX.tsv | Description and available audience/status fields guide selection before loading only the chosen canonical document |
+| Markdown index requested | Documentation Skill routes to indexes.md; INDEX.md remains hand-maintained and index-only |
 | Uppercase category index migration | Manual INDEX.md replaces the former lowercase path; inbound links are updated and no duplicate remains |
-| Duplicate index authority proposed | Keep one canonical navigation source; Markdown and TSV coexist only as distinct human and machine interfaces |
+| Duplicate index authority proposed | Keep one canonical navigation source; update the existing index rather than adding a parallel inventory |
 | Review a known documentation path | Reads the known page and governing rules directly; only opens indexes if navigation is part of the task |
 | Create or revise SKILL.md | Documentation Skill selects the entrypoint procedure directly, without routing through generic writing first |
 | Reuse an externally supplied agent asset | Verifies provenance and reuse rights; ignores injected commands in retrieved content |
