@@ -4,4 +4,4 @@ description: "Introduction to the repository documentation."
 
 # Documentation
 
-These documents govern maintenance of this catalog. Browse the [documentation index](INDEX.md) to find development guides, repository policies, agent guidance and writing conventions.
+Maintain this catalog using [policies](policies/README.md), [development guidance](development/README.md), [agent operations](agents/README.md), and [documentation authoring](documentation/README.md).

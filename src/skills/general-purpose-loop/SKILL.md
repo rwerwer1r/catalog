@@ -17,4 +17,10 @@ A run has **readiness → substantive review cycles → closure**. Default ceili
 
 ## Route
 
-After acceptance select the current stage through [INDEX.md](references/INDEX.md), starting with readiness. Load only the selected procedure. Terminal results are **COMPLETE**, **HANDOFF**, or **BLOCKED**, with actual checks, unresolved gaps, and cycle count.
+After acceptance, load only the current stage:
+- [Prepare](references/prepare.md): new or resumed run; precedes any cycle. A blocked Prepare stops directly.
+- [Cycle](references/cycle.md): substantive attempt and Review.
+- [Focus](references/focus.md): separable, worthwhile child question.
+- [Close](references/close.md): completion, limit, or blocker after a cycle.
+
+Do not preload stages. Terminal results are **COMPLETE**, **HANDOFF**, or **BLOCKED**, with actual checks, unresolved gaps, and cycle count.

@@ -4,4 +4,4 @@ description: "Introduction to guidance for agents maintaining the catalog."
 
 # AI agent operations
 
-Guidance here governs work on this repository; reusable agent roles live under `src/agents/`. Browse the [agents index](INDEX.md).
+For catalog work, use the [operating model](operating-model.md) and [context selection](context-loading.md). The [harness](harness.md) defines the workflow; [scenarios](scenarios.md), [verification](verification.md), and [handoff](handoff.md) support execution and evidence. Reusable roles live under `src/agents/`.

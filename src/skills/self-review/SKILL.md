@@ -15,6 +15,6 @@ Higher-priority instructions, permission, and target repository rules govern rev
 
 ## Route
 
-After acceptance read [INDEX.md](references/INDEX.md) and load only the needed stage. Reuse prior verified evidence and stop when further review has no credible result-changing gain.
+After acceptance, load only the current stage: [Scope](references/scope.md) for criteria and risk lenses, [Inspect](references/inspect.md) for candidate defects, [Adjudicate](references/adjudicate.md) for findings, limits, or no change. With adequate evidence, go directly from Scope to Adjudicate. Reuse evidence; stop without credible result-changing gain.
 
 **Output:** bounded verdict, supported findings with evidence, material unknowns, checks actually run, and applicable limits.

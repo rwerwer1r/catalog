@@ -15,13 +15,13 @@ Documentation under `docs/` explains how **this catalog repository** is maintain
 | `docs/agents/` | Agent workflow and evidence for maintaining this repository |
 | `docs/documentation/` | Authoring, navigation, review and maintenance conventions |
 
-Publish reusable source under `src/` and link it from its category `INDEX.md` instead of duplicating it in documentation.
+Publish reusable source under `src/` and link directly to its canonical entrypoint when needed instead of duplicating it in documentation.
 
 ## Requirements
 
 - Write maintained prose in English per [language policy](language.md).
-- Follow [frontmatter](../documentation/frontmatter.md) for `docs/` Markdown pages; the reusable [documentation-authoring Skill](../../src/skills/documentation-authoring/SKILL.md) owns entrypoint and index authoring guidance. See [local entrypoint paths](../documentation/entrypoints.md) for this repository's filenames.
-- Maintain one canonical page per topic and repair relevant relative links and indexes when documents move.
+- Follow [frontmatter](../documentation/frontmatter.md) for `docs/` Markdown pages; the reusable [documentation-authoring Skill](../../src/skills/documentation-authoring/SKILL.md) owns entrypoint and navigation guidance. See [local entrypoint paths](../documentation/entrypoints.md) for this repository's filenames.
+- Maintain one canonical page per topic and repair relevant relative links when documents move.
 - Use [bundle conventions](../documentation/bundles.md) only when several pages share a purpose and lifecycle.
 - Separate observed behavior from proposed behavior and label unsupported claims and unrun checks.
 

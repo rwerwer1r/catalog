@@ -4,4 +4,4 @@ description: "Introduction to development guidance for this catalog."
 
 # Development
 
-This area covers how catalog assets are maintained and validated. Browse the [development index](INDEX.md) for specific procedures.
+Read [architecture](architecture.md) for source layout and [contributing](contributing.md) for changes. Use [asset lifecycle](asset-lifecycle.md) and [consumption](consumption.md) for compatibility and retirement, and [validation](validation.md) for checks.

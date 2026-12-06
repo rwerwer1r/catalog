@@ -7,7 +7,7 @@ description: Use when creating, revising, auditing, or retiring reusable agent S
 
 ## Relevance gate
 
-**Use only for** creating, changing, reviewing, or retiring reusable agent assets. Not for general document editing, application development, or installation. If unrelated, **stop here**; do not load the index or dependencies.
+**Use only for** creating, changing, reviewing, or retiring reusable agent assets. Not for general document editing, application development, or installation. If unrelated, **stop here**; do not load procedures or dependencies.
 
 ## Essential contract
 
@@ -17,6 +17,6 @@ Higher-priority instructions and authorization apply first; the target repositor
 
 ## Route
 
-After acceptance read [INDEX.md](references/INDEX.md); load only the procedure selected for this task. Expand references only for a concrete open question. Reuse valid context instead of re-reading.
+After acceptance, load only the matching procedure: [create or modify](references/author.md), or [audit, assess, deprecate, or retire](references/review.md). For mixed work, open the other only when its distinct steps are needed. If neither matches, stop. Reuse valid context.
 
 **Output:** changed assets, dependency and compatibility impact, checks actually run, and unresolved limits. Neither publication nor structural checks prove downstream behavior.
