@@ -8,7 +8,7 @@ description: "Define the agent workflow and trust boundaries for work on this ca
 
 1. Confirm the target account, repository, branch and intended change.
 2. Use [context selection](context-loading.md) to find relevant repository and asset instructions.
-3. Inspect the current source and its category README; avoid unrelated changes.
+3. Inspect the current source and its relevant entrypoint; avoid unrelated changes.
 4. Perform authorized edits while preserving the affected contracts.
 5. Run [validation](../development/validation.md) and relevant [scenarios](scenarios.md).
 6. Report results and remaining work using [handoff guidance](handoff.md).

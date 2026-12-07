@@ -1,7 +1,7 @@
 # Catalog
 
-Reusable modules, agent assets, rules, references, and templates maintained by **rwerwer1r**.
+Reusable Rulesync skills and rules, independent references and templates maintained by **rwerwer1r**.
 
-Browse the [source assets](src/README.md) or [maintenance documentation](docs/README.md). Assets are selected explicitly by consuming repositories; nothing is installed or synchronized automatically.
+Browse the [source assets](src/README.md) or [maintenance documentation](docs/README.md). Repository-local configuration lives in `.rulesync/`; the [Rulesync export](src/rulesync/README.md) is selected explicitly by consumers at reviewed revisions.
 
-For local validation, see [development checks](docs/development/validation.md).
+See [generation and consumption](docs/development/consumption.md) and [development checks](docs/development/validation.md).
