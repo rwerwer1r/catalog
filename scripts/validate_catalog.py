@@ -1,4 +1,4 @@
-"""Validate source structure and INDEX.md coverage without external dependencies."""
+"""Validate source structure and direct Skill routes without external dependencies."""
 import re
 import sys
 from pathlib import Path
@@ -79,36 +79,25 @@ def _skill_errors(skill: Path, root: Path) -> list[str]:
         if extra.is_file() and extra.suffix == ".md" and extra.name != "SKILL.md":
             errors.append(f"{extra.relative_to(root)}: Skill support Markdown belongs in references/")
 
-    route = skill / "references" / "INDEX.md"
-    legacy = (skill / "INDEX.md", skill / "index.md", skill / "references" / "index.md")
-    for old in legacy:
-        if _has_exact_entry(old):
-            errors.append(f"{old.relative_to(root)}: Skill routes belong in references/INDEX.md")
-    if route.is_file():
-        entry_links = {
-            unquote(target.split("#", 1)[0].split("?", 1)[0])
-            for target in _link_targets(body)
-        }
-        if "references/INDEX.md" not in entry_links:
-            errors.append(f"{entry.relative_to(root)}: missing link to Skill-local references/INDEX.md")
+    references = skill / "references"
+    if any(p.is_file() for p in references.rglob("*.md")):
         routes = []
-        for target in _link_targets(route.read_text(encoding="utf-8")):
+        for target in _link_targets(body):
             if re.match(r"^[a-zA-Z][a-zA-Z0-9+.-]*:", target) or target.startswith("//"):
                 continue
             local = unquote(target.split("#", 1)[0].split("?", 1)[0])
             if not local or local.startswith("/"):
                 continue
-            destination = (route.parent / local).resolve()
+            destination = (skill / local).resolve()
             if (
-                destination.is_relative_to(route.parent.resolve())
+                destination.is_relative_to(references.resolve())
                 and destination.is_file()
                 and destination.suffix == ".md"
-                and destination not in {entry.resolve(), route.resolve()}
-                and not (route.parent / local).is_symlink()
+                and not (skill / local).is_symlink()
             ):
                 routes.append(local)
         if not routes:
-            errors.append(f"{route.relative_to(root)}: routing index has no local procedure targets")
+            errors.append(f"{entry.relative_to(root)}: no direct local procedure targets")
 
     for page in sorted(skill.rglob("*.md")):
         if page.is_symlink():
@@ -146,41 +135,26 @@ def validate(root: Path) -> list[str]:
             errors.append(f"{path.relative_to(root)}: missing Markdown heading")
         return body
 
-    def require_link(body: str, target: str, index: Path) -> None:
-        targets = {
-            unquote(link.split("#", 1)[0].split("?", 1)[0])
-            for link in _link_targets(body)
-        }
-        if target not in targets:
-            errors.append(f"{index.relative_to(root)}: missing index link to {target}")
-
-    readme = source / "README.md"
-    home = source / "INDEX.md"
-    if _has_exact_entry(source / "index.md"):
-        errors.append("src: remove legacy index.md; use INDEX.md")
-    intro = read_markdown(readme)
-    home_body = read_markdown(home)
-    require_link(intro, "INDEX.md", readme)
+    read_markdown(source / "README.md")
+    for path in sorted(source.rglob("*")):
+        if path.name.casefold() in {"index.md", "index.tsv"}:
+            errors.append(f"{path.relative_to(root)}: remove standalone index; use direct discovery")
 
     for kind in KINDS:
         folder = source / kind
         if not folder.is_dir():
             errors.append(f"src/{kind}: missing category directory")
             continue
-        readme, index = folder / "README.md", folder / "INDEX.md"
-        if _has_exact_entry(folder / "index.md"):
-            errors.append(f"src/{kind}: remove legacy index.md; use INDEX.md")
-        if not readme.is_file() or not index.is_file() or readme.is_symlink() or index.is_symlink():
+        readme = folder / "README.md"
+        if not _has_exact_entry(readme) or not readme.is_file() or readme.is_symlink():
             errors.append(f"src/{kind}: missing or unsafe category entrypoint")
             continue
-        require_link(home_body, f"{kind}/INDEX.md", home)
-        require_link(read_markdown(readme), "INDEX.md", readme)
-        listing = read_markdown(index)
+        read_markdown(readme)
         for item in folder.rglob("*"):
             if item.is_symlink():
                 errors.append(f"{item.relative_to(root)}: symlinks are not allowed")
         for item in sorted(folder.iterdir()):
-            if item.name in {"README.md", "INDEX.md"}:
+            if item.name == "README.md" or item.name.casefold() in {"index.md", "index.tsv"}:
                 continue
             if item.is_file():
                 if kind in {"skills", "modules"}:
@@ -189,7 +163,6 @@ def validate(root: Path) -> list[str]:
                     errors.append(f"{item.relative_to(root)}: invalid asset filename")
                 else:
                     read_markdown(item)
-                    require_link(listing, item.name, index)
             elif item.is_dir():
                 if kind not in {"skills", "modules"} or not NAME.fullmatch(item.name):
                     errors.append(f"{item.relative_to(root)}: unexpected asset directory")
@@ -199,7 +172,6 @@ def validate(root: Path) -> list[str]:
                     errors.append(f"{entry.relative_to(root)}: missing or unsafe asset entrypoint")
                 else:
                     read_markdown(entry)
-                    require_link(listing, f"{item.name}/{entry.name}", index)
     skills = source / "skills"
     if skills.is_dir():
         for skill in sorted(skills.iterdir()):

@@ -29,7 +29,7 @@ class PerspectiveContracts(unittest.TestCase):
                 self.assertIn(f"name: {name}", entry)
                 self.assertIn("description:", entry)
                 self.assertIn("Relevance gate", entry)
-                self.assertIn("(references/INDEX.md)", entry)
+                self.assertIn("(references/", entry)
                 self.assertIn("stop here", entry.lower())
 
     def test_routes_are_selective_and_targets_exist(self):
@@ -38,11 +38,11 @@ class PerspectiveContracts(unittest.TestCase):
             (self.review, ("scope.md", "inspect.md", "adjudicate.md")),
         )
         for pages, targets in expected:
-            routes = pages["INDEX.md"]
+            routes = pages["SKILL.md"]
             self.assertIn("only", routes.lower())
             for path in targets:
                 with self.subTest(path=path):
-                    self.assertIn(f"({path})", routes)
+                    self.assertIn(f"(references/{path})", routes)
                     self.assertIn(path, pages)
 
     def test_debate_prohibits_manufactured_disagreement(self):

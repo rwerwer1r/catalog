@@ -23,15 +23,15 @@ class GeneralPurposeLoopContractTests(unittest.TestCase):
         self.assertIn("description:", entry)
         self.assertIn("Relevance gate", entry)
         self.assertIn("If irrelevant, stop here", entry)
-        self.assertIn("(references/INDEX.md)", entry)
+        self.assertIn("(references/prepare.md)", entry)
 
     def test_on_demand_routes(self):
-        routes = self.pages["INDEX.md"]
+        routes = self.pages["SKILL.md"]
         for page in ("prepare.md", "cycle.md", "focus.md", "close.md"):
             with self.subTest(page=page):
-                self.assertIn(f"({page})", routes)
+                self.assertIn(f"(references/{page})", routes)
                 self.assertIn(page, self.pages)
-        self.assertIn("do not preload", routes)
+        self.assertIn("do not preload", routes.lower())
 
     def test_bounded_run_and_review_accounting(self):
         entry = self.pages["SKILL.md"]

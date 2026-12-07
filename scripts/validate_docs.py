@@ -81,10 +81,7 @@ def local_links(relative: str, content: str, root: Path) -> list[str]:
         resolved = destination.resolve()
         if not resolved.is_relative_to(root.resolve()):
             errors.append(f"{relative}: link escapes repository: {target}")
-        elif destination.is_dir():
-            if not (destination / "INDEX.md").is_file():
-                errors.append(f"{relative}: directory lacks INDEX.md: {target}")
-        elif not destination.is_file():
+        elif not (destination.is_file() or destination.is_dir()):
             errors.append(f"{relative}: missing link target: {target}")
     return errors
 
@@ -109,24 +106,27 @@ def validate(root: Path) -> list[str]:
         errors.extend(frontmatter_errors(relative, content))
         errors.extend(local_links(relative, content, root))
 
+    for path in sorted(docs.rglob("*")):
+        if path.name.casefold() in {"index.md", "index.tsv"}:
+            errors.append(f"{path.relative_to(root)}: remove standalone index; use direct discovery")
     for directory in [docs, *[d for d in docs.rglob("*") if d.is_dir()]]:
-        readme, index = directory / "README.md", directory / "INDEX.md"
+        readme = directory / "README.md"
         names = {item.name for item in directory.iterdir()}
-        if "index.md" in names:
-            errors.append(f"{directory.relative_to(root)}: legacy index.md; use INDEX.md")
-        if not {"README.md", "INDEX.md"}.issubset(names) or not readme.is_file() or not index.is_file():
-            errors.append(f"{directory.relative_to(root)}: missing README.md or INDEX.md")
+        if "README.md" not in names or not readme.is_file() or readme.is_symlink():
+            errors.append(f"{directory.relative_to(root)}: missing or unsafe README.md")
+    # Validate direct navigation in the root and other source Markdown as well.
+    # Skill-local link checks additionally enforce the Skill packaging contract.
+    other_pages = [root / "README.md", root / "AGENTS.md", root / ".github/pull_request_template.md"]
+    other_pages.extend(sorted((root / "src").rglob("*.md")))
+    for file in other_pages:
+        if not file.is_file() or file.is_symlink():
             continue
-        intro = without_fences(readme.read_text(encoding="utf-8"))
-        listing = without_fences(index.read_text(encoding="utf-8"))
-        if "(INDEX.md)" not in intro:
-            errors.append(f"{readme.relative_to(root)}: missing link to INDEX.md")
-        for page in directory.glob("*.md"):
-            if page.name not in {"README.md", "INDEX.md"} and f"({page.name})" not in listing:
-                errors.append(f"{page.relative_to(root)}: not linked from directory index")
-        for child in directory.iterdir():
-            if child.is_dir() and f"({child.name}/INDEX.md)" not in listing:
-                errors.append(f"{child.relative_to(root)}: not linked from parent index")
+        try:
+            content = file.read_text(encoding="utf-8")
+        except (OSError, UnicodeError) as exc:
+            errors.append(f"{file.relative_to(root)}: cannot read file: {exc}")
+            continue
+        errors.extend(local_links(file.relative_to(root).as_posix(), content, root))
     return errors
 
 

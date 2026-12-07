@@ -12,13 +12,10 @@ class DocumentationTests(unittest.TestCase):
         docs = self.root / "docs"
         docs.mkdir()
         (docs / "README.md").write_text(
-            '---\ndescription: "Intro."\n---\n\n# Docs\n\n[Index](INDEX.md)\n'
-        )
-        (docs / "INDEX.md").write_text(
-            '---\ndescription: "Index."\n---\n\n# Index\n\n[Topic](topic.md)\n'
+            '---\ndescription: "Intro."\n---\n\n# Docs\n\n[Topic](topic.md)\n'
         )
         (docs / "topic.md").write_text(
-            '---\ndescription: "Topic."\n---\n\n# Topic\n\n[Back](INDEX.md)\n'
+            '---\ndescription: "Topic."\n---\n\n# Topic\n\n[Back](README.md)\n'
         )
 
     def tearDown(self):
@@ -27,12 +24,13 @@ class DocumentationTests(unittest.TestCase):
     def test_valid(self):
         self.assertEqual(validate(self.root), [])
 
-    def test_legacy_index_is_rejected(self):
-        index = self.root / "docs/INDEX.md"
-        temporary = index.with_name("temporary.md")
-        index.rename(temporary)
-        temporary.rename(index.with_name("index.md"))
-        self.assertTrue(any("legacy index.md" in e for e in validate(self.root)))
+    def test_standalone_indexes_are_rejected(self):
+        for name in ("INDEX.md", "index.md", "INDEX.tsv"):
+            with self.subTest(name=name):
+                file = self.root / "docs" / name
+                file.write_text('---\ndescription: "Index."\n---\n\n# Index\n')
+                self.assertTrue(any("remove standalone index" in e for e in validate(self.root)))
+                file.unlink()
 
     def test_frontmatter(self):
         (self.root / "docs/topic.md").write_text("# Topic\n")
@@ -43,15 +41,24 @@ class DocumentationTests(unittest.TestCase):
             f.write("\n[Broken](missing.md)\n")
         self.assertTrue(any("missing link target" in e for e in validate(self.root)))
 
-    def test_unindexed_document(self):
+    def test_document_needs_no_inventory_update(self):
         (self.root / "docs/extra.md").write_text(
             '---\ndescription: "Extra."\n---\n\n# Extra\n'
         )
-        self.assertTrue(any("not linked" in e for e in validate(self.root)))
+        self.assertEqual(validate(self.root), [])
 
-    def test_missing_index(self):
-        (self.root / "docs/INDEX.md").unlink()
-        self.assertTrue(any("missing README.md or INDEX.md" in e for e in validate(self.root)))
+    def test_missing_readme(self):
+        (self.root / "docs/README.md").unlink()
+        self.assertTrue(any("missing or unsafe README.md" in e for e in validate(self.root)))
+
+    def test_actual_directory_target_is_valid(self):
+        with (self.root / "docs/topic.md").open("a") as f:
+            f.write("\n[Docs directory](.)\n")
+        self.assertEqual(validate(self.root), [])
+
+    def test_root_navigation_link_is_checked(self):
+        (self.root / "README.md").write_text("# Root\n\n[Broken](docs/missing.md)\n")
+        self.assertTrue(any("missing link target" in e for e in validate(self.root)))
 
     def test_fenced_link(self):
         with (self.root / "docs/topic.md").open("a") as f:

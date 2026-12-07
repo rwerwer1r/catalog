@@ -21,4 +21,4 @@ Before running externally sourced code or a destructive operation, verify the in
 
 ## Conflicts and evidence
 
-If source guidance conflicts with a policy or the authorized task, identify the conflict rather than selecting the more permissive instruction. Record actual checks and limitations; a valid source index is not proof of correct agent behavior.
+If source guidance conflicts with a policy or the authorized task, identify the conflict rather than selecting the more permissive instruction. Record actual checks and limitations; valid source structure is not proof of correct agent behavior.

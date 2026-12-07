@@ -28,17 +28,15 @@ class ContextEconomyTests(unittest.TestCase):
                 self.assertIn("Relevance gate", body)
                 self.assertIn("stop here", body.lower())
 
-    def test_routing_indexes_stay_small_and_selective(self):
+    def test_direct_routes_are_selective(self):
         for name, targets in ROUTES.items():
             with self.subTest(skill=name):
                 skill = SKILLS / name
                 gate = (skill / "SKILL.md").read_text(encoding="utf-8")
-                routes = (skill / "references" / "INDEX.md").read_text(encoding="utf-8")
-                self.assertLessEqual(len(routes), 1000, "Routing index should not be a guide")
-                self.assertIn("(references/INDEX.md)", gate)
-                self.assertIn("only", routes.lower())
+                self.assertNotIn("(references/INDEX.md)", gate)
+                self.assertIn("only", gate.lower())
                 for target in targets:
-                    self.assertIn(f"({target})", routes)
+                    self.assertIn(f"(references/{target})", gate)
                     self.assertTrue((skill / "references" / target).is_file())
 
     def test_single_route_loading_path_is_bounded(self):
@@ -46,22 +44,18 @@ class ContextEconomyTests(unittest.TestCase):
             with self.subTest(skill=name):
                 skill = SKILLS / name
                 front = len((skill / "SKILL.md").read_text(encoding="utf-8"))
-                route = len((skill / "references" / "INDEX.md").read_text(encoding="utf-8"))
                 largest_selected_step = max(
                     len((skill / "references" / target).read_text(encoding="utf-8"))
                     for target in targets
                 )
-                # Only one procedure is selected at a time; dependencies
-                # are loaded when actually needed and have separate budgets.
-                self.assertLessEqual(front + route + largest_selected_step, 4700)
+                # Dependencies are loaded when needed and have separate budgets.
+                self.assertLessEqual(front + largest_selected_step, 4700)
 
     def test_companion_only_at_document_boundary(self):
         skill = SKILLS / "agent-asset-authoring"
         entry = (skill / "SKILL.md").read_text(encoding="utf-8")
-        index = (skill / "references" / "INDEX.md").read_text(encoding="utf-8")
         self.assertIn("required one-way dependency", entry)
         self.assertIn("just before editing or reviewing written asset content", entry)
-        self.assertIn("Before editing or reviewing written content", index)
 
     def test_discovery_descriptions_say_when_to_activate(self):
         import re
@@ -76,7 +70,7 @@ class ContextEconomyTests(unittest.TestCase):
                 self.assertIsNotNone(match)
                 self.assertRegex(match.group(1), r"^Use (when|before)\b")
 
-    def test_known_target_direct_entrypoint_and_optional_index(self):
+    def test_known_target_direct_entrypoint_and_discovery(self):
         root = SKILLS.parents[1]
         rules = (root / "AGENTS.md").read_text(encoding="utf-8")
         context = (root / "docs" / "agents" / "context-loading.md").read_text(encoding="utf-8")
@@ -86,7 +80,7 @@ class ContextEconomyTests(unittest.TestCase):
 
     def test_small_skill_does_not_need_routing_scaffold(self):
         skill = SKILLS / "repository-readiness"
-        self.assertFalse((skill / "references" / "INDEX.md").exists())
+        self.assertFalse((skill / "references").exists())
         self.assertTrue((skill / "SKILL.md").is_file())
 
 

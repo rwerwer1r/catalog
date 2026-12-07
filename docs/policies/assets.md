@@ -8,14 +8,14 @@ description: "Specify the source layout and review criteria for reusable catalog
 
 Publish a reusable item only when it solves a repeatable problem with a defined consumer. Supported source categories are `skills`, `rules`, `references`, `agents`, `modules` and `templates`.
 
-The source path is the durable identifier. Asset identifiers and ordinary asset filenames use lowercase kebab-case; reserved entrypoint and routing filenames such as `SKILL.md`, `README.md`, and Skill-local `references/INDEX.md` are exempt. Preserve stable paths when consumers may depend on them. File and entrypoint rules are explained in the [asset contract](../../src/references/asset-contract.md).
+The source path is the durable identifier. Asset identifiers and ordinary asset filenames use lowercase kebab-case; reserved entrypoint filenames such as `SKILL.md` and `README.md` are exempt. Preserve stable paths when consumers may depend on them. File and entrypoint rules are explained in the [asset contract](../../src/references/asset-contract.md).
 
 ## Source and discovery
 
 - Maintain one canonical entrypoint per asset under its category.
-- Add a descriptive link from the **category `INDEX.md`**; keep the `src/README.md` index at category level.
+- Discover assets by their canonical paths and entrypoint metadata. Keep category introductions concise.
 - State purpose, prerequisites, inputs, outputs and relevant dependencies or limitations in the asset itself.
-- Do not duplicate the directory inventory in a separate JSON, YAML or generated registration file.
+- Do not maintain a separate manual or generated asset inventory.
 - Keep required supporting files alongside their owning Skill or module.
 - Avoid reusing an existing path for an incompatible contract.
 
@@ -23,7 +23,7 @@ The source path is the durable identifier. Asset identifiers and ordinary asset 
 
 Before adapting external material, verify that its license allows redistribution and preserve required notices. Do not include credentials, private records or undocumented account-specific assumptions. Confirm dependencies and any external effects before recommending use.
 
-Run [validation](../development/validation.md) and verify source-index links. If an agent behavior contract changes, review [scenarios](../agents/scenarios.md) and record actual outcomes. Structural validation does not establish downstream safety or correctness.
+Run [validation](../development/validation.md) and verify affected direct links. If an agent behavior contract changes, review [scenarios](../agents/scenarios.md) and record actual outcomes. Structural validation does not establish downstream safety or correctness.
 
 ## Consumers
 

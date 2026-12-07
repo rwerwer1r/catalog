@@ -12,29 +12,19 @@ class SkillRoutingTests(unittest.TestCase):
         self.root = Path(self.tmp.name)
         src = self.root / "src"
         src.mkdir()
-        (src / "README.md").write_text("# Source\n\n[Index](INDEX.md)\n")
-        (src / "INDEX.md").write_text(
-            "# Index\n\n" + "\n".join(f"[{kind}]({kind}/INDEX.md)" for kind in KINDS) + "\n"
-        )
+        (src / "README.md").write_text("# Source\n")
         for kind in KINDS:
             category = src / kind
             category.mkdir()
-            (category / "README.md").write_text(f"# {kind}\n\n[Index](INDEX.md)\n")
-            (category / "INDEX.md").write_text(f"# {kind} index\n")
+            (category / "README.md").write_text(f"# {kind}\n")
         self.skill = src / "skills" / "example"
         self.skill.mkdir()
         (self.skill / "references").mkdir()
-        (src / "skills" / "INDEX.md").write_text(
-            "# Skills index\n\n[Example](example/SKILL.md)\n"
-        )
         self.entry = self.skill / "SKILL.md"
         self.entry.write_text(
             "---\nname: example\n"
             "description: Use for an example agent workflow.\n"
-            "---\n\n# Example\n\n[Routes](references/INDEX.md)\n"
-        )
-        (self.skill / "references" / "INDEX.md").write_text(
-            "# Routes\n\n[Write](write.md)\n"
+            "---\n\n# Example\n\n[Write](references/write.md)\n"
         )
         (self.skill / "references" / "write.md").write_text("# Write\n\nUse repository rules.\n")
 
@@ -48,7 +38,7 @@ class SkillRoutingTests(unittest.TestCase):
         self.assertEqual(self.issues(), [])
 
     def test_missing_frontmatter_fails(self):
-        self.entry.write_text("# Example\n\n[Routes](references/INDEX.md)\n")
+        self.entry.write_text("# Example\n\n[Write](references/write.md)\n")
         self.assertTrue(any("missing Agent Skills YAML frontmatter" in e for e in self.issues()))
 
     def test_mismatched_name_fails(self):
@@ -67,30 +57,26 @@ class SkillRoutingTests(unittest.TestCase):
         (self.skill / "references" / "write.md").unlink()
         self.assertTrue(any("missing Skill link target" in e for e in self.issues()))
 
-    def test_unlinked_index_fails(self):
-        self.entry.write_text(self.entry.read_text().replace("[Routes](references/INDEX.md)", "No route."))
-        self.assertTrue(any("missing link to Skill-local references/INDEX.md" in e for e in self.issues()))
+    def test_unlinked_reference_fails(self):
+        self.entry.write_text(self.entry.read_text().replace("[Write](references/write.md)", "No route."))
+        self.assertTrue(any("no direct local procedure targets" in e for e in self.issues()))
 
-    def test_plain_index_marker_does_not_count_as_entrypoint_link(self):
-        self.entry.write_text(
-            self.entry.read_text().replace("[Routes](references/INDEX.md)", "See (references/INDEX.md).")
-        )
-        self.assertTrue(any("missing link to Skill-local references/INDEX.md" in e for e in self.issues()))
+    def test_plain_marker_does_not_count_as_entrypoint_link(self):
+        self.entry.write_text(self.entry.read_text().replace("[Write](references/write.md)", "See (references/write.md)."))
+        self.assertTrue(any("no direct local procedure targets" in e for e in self.issues()))
 
-    def test_fenced_index_marker_does_not_count_as_route_link(self):
-        self.entry.write_text(
-            self.entry.read_text().replace(
-                "[Routes](references/INDEX.md)",
-                "```markdown\n[Routes](references/INDEX.md)\n```",
-            )
-        )
-        self.assertTrue(any("missing link to Skill-local references/INDEX.md" in e for e in self.issues()))
+    def test_fenced_marker_does_not_count_as_route_link(self):
+        self.entry.write_text(self.entry.read_text().replace(
+            "[Write](references/write.md)",
+            "\x60\x60\x60markdown\n[Write](references/write.md)\n\x60\x60\x60",
+        ))
+        self.assertTrue(any("no direct local procedure targets" in e for e in self.issues()))
 
     def test_external_only_routes_are_rejected(self):
-        (self.skill / "references" / "INDEX.md").write_text(
-            "# Routes\n\n[Remote](https://example.com/write.md)\n"
-        )
-        self.assertTrue(any("no local procedure targets" in e for e in self.issues()))
+        self.entry.write_text(self.entry.read_text().replace(
+            "[Write](references/write.md)", "[Remote](https://example.com/write.md)",
+        ))
+        self.assertTrue(any("no direct local procedure targets" in e for e in self.issues()))
 
     def test_sibling_skill_is_not_an_internal_procedure(self):
         other = self.root / "src" / "skills" / "other"
@@ -98,68 +84,46 @@ class SkillRoutingTests(unittest.TestCase):
         (other / "SKILL.md").write_text(
             "---\nname: other\ndescription: Other workflow.\n---\n\n# Other\n"
         )
-        index = self.root / "src" / "skills" / "INDEX.md"
-        index.write_text(index.read_text() + "[Other](other/SKILL.md)\n")
-        (self.skill / "references" / "INDEX.md").write_text(
-            "# Routes\n\n[Other](../../other/SKILL.md)\n"
-        )
-        self.assertTrue(any("no local procedure targets" in e for e in self.issues()))
-
-    def test_plain_category_marker_is_not_an_index_link(self):
-        index = self.root / "src" / "skills" / "INDEX.md"
-        index.write_text("# Skills index\n\nExample: (example/SKILL.md)\n")
-        self.assertTrue(any("missing index link to example/SKILL.md" in e for e in self.issues()))
-
-    def test_plain_source_index_marker_is_not_a_readme_link(self):
-        readme = self.root / "src" / "README.md"
-        readme.write_text("# Source\n\nSee (INDEX.md).\n")
-        self.assertTrue(any("missing index link to INDEX.md" in e for e in self.issues()))
-
-    def test_lowercase_duplicate_fails(self):
-        (self.skill / "index.md").write_text("# Duplicate routes\n")
-        self.assertTrue(any("Skill routes belong in references/INDEX.md" in e for e in self.issues()))
-
-    def test_legacy_reference_index_is_rejected(self):
-        index = self.skill / "references" / "INDEX.md"
-        temporary = index.with_name("temporary.md")
-        index.rename(temporary)
-        temporary.rename(index.with_name("index.md"))
-        self.assertTrue(any("Skill routes belong in references/INDEX.md" in e for e in self.issues()))
-
-    def test_legacy_root_skill_index_is_rejected(self):
-        (self.skill / "INDEX.md").write_text("# Legacy routes\n")
-        self.assertTrue(any(
-            "Skill routes belong in references/INDEX.md" in e for e in self.issues()
+        self.entry.write_text(self.entry.read_text().replace(
+            "[Write](references/write.md)", "[Other](../other/SKILL.md)",
         ))
+        self.assertTrue(any("no direct local procedure targets" in e for e in self.issues()))
+
+    def test_standalone_routing_indexes_are_rejected(self):
+        for path in ("INDEX.md", "index.md", "references/INDEX.md", "references/index.md", "references/INDEX.tsv"):
+            with self.subTest(path=path):
+                file = self.skill / path
+                file.write_text("# Duplicate routes\n")
+                self.assertTrue(any("remove standalone index" in e for e in self.issues()))
+                file.unlink()
 
     def test_root_level_support_markdown_is_rejected(self):
         (self.skill / "legacy.md").write_text("# Legacy procedure\n")
         self.assertTrue(any(
-            "Skill support Markdown belongs in references/" in e
-            for e in self.issues()
+            "Skill support Markdown belongs in references/" in e for e in self.issues()
         ))
 
-    def test_reference_index_cannot_route_outside_references(self):
+    def test_route_cannot_point_outside_references(self):
         (self.skill / "legacy.md").write_text("# Legacy procedure\n")
-        (self.skill / "references" / "INDEX.md").write_text(
-            "# Routes\n\n[Legacy](../legacy.md)\n"
-        )
-        self.assertTrue(any(
-            "no local procedure targets" in e for e in self.issues()
+        self.entry.write_text(self.entry.read_text().replace(
+            "[Write](references/write.md)", "[Legacy](legacy.md)",
         ))
+        self.assertTrue(any("no direct local procedure targets" in e for e in self.issues()))
 
     def test_nested_reference_procedure_is_valid(self):
         folder = self.skill / "references" / "details"
         folder.mkdir()
         (folder / "check.md").write_text("# Check\n")
-        (self.skill / "references" / "INDEX.md").write_text(
-            "# Routes\n\n[Check](details/check.md)\n"
-        )
+        self.entry.write_text(self.entry.read_text().replace(
+            "[Write](references/write.md)", "[Check](references/details/check.md)",
+        ))
         self.assertEqual(self.issues(), [])
 
-    def test_index_without_procedure_fails(self):
-        (self.skill / "references" / "INDEX.md").write_text("# Routes\n\n[Gate](SKILL.md)\n")
-        self.assertTrue(any("no local procedure targets" in e for e in self.issues()))
+    def test_link_to_entrypoint_is_not_a_procedure(self):
+        self.entry.write_text(self.entry.read_text().replace(
+            "[Write](references/write.md)", "[Gate](SKILL.md)",
+        ))
+        self.assertTrue(any("no direct local procedure targets" in e for e in self.issues()))
 
     def test_missing_required_dependency_fails(self):
         with self.entry.open("a") as file:
@@ -174,9 +138,8 @@ class SkillRoutingTests(unittest.TestCase):
         self.assertEqual(self.issues(), [])
 
     def test_empty_skill_without_routes_is_valid(self):
-        (self.skill / "references" / "INDEX.md").unlink()
         (self.skill / "references" / "write.md").unlink()
-        self.entry.write_text(self.entry.read_text().replace("[Routes](references/INDEX.md)", ""))
+        self.entry.write_text(self.entry.read_text().replace("[Write](references/write.md)", ""))
         self.assertEqual(self.issues(), [])
 
 

@@ -1,5 +1,5 @@
 ---
-description: "Guidance for coherent multi-page documentation bundles with concise introductions and indexes."
+description: "Guidance for coherent multi-page documentation bundles with concise entrypoints and direct links."
 ---
 
 # Bundle documents
@@ -10,23 +10,12 @@ Use a bundle when a topic requires several closely related pages with shared pre
 
 ## Layout
 
-Each bundle has a **short `README.md` introduction** and a separate `INDEX.md` listing its member pages in the intended reading order:
-
-```text
-docs/<area>/<topic>/
-  README.md
-  INDEX.md
-  overview.md
-  procedure.md
-  verification.md
-```
-
-The README states the goal, audience and an index link. The index links to every immediate member and any child indexes; include selection and reading order where useful. Each member must be understandable independently and follow [frontmatter rules](frontmatter.md).
+Each bundle has a concise `README.md` stating its goal, audience, and necessary direct links. Use the actual directory to discover other members; describe prerequisites or reading order only when useful. Each member should be understandable independently and follow [frontmatter rules](frontmatter.md).
 
 ## Ownership and reuse
 
-Give the bundle one canonical home. Reusable Skills, modules and references belong under `src/` and are discovered through their category `INDEX.md`; bundles may link to them but must not copy authoritative source. A bundle cannot change repository permissions or automatically install assets.
+Give the bundle one canonical home. Reusable Skills, modules and references belong under `src/` and are discovered at their canonical source paths; bundles may link to them but must not copy authoritative source. A bundle cannot change repository permissions or automatically install assets.
 
 ## Review
 
-Check that the index covers all member pages, all relative links exist, prerequisites are explicit and instructions do not contradict repository policy. Run the [documentation checks](../development/validation.md) and report any untested behavior as not run.
+Check that needed entrypoints and relative links exist, prerequisites are explicit and instructions do not contradict repository policy. Run the [documentation checks](../development/validation.md) and report any untested behavior as not run.

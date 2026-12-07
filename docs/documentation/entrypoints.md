@@ -1,23 +1,17 @@
 ---
-description: "Locate this catalog's reader entrypoints and local navigation filenames."
+description: "Locate this catalog's reader entrypoints and direct navigation paths."
 ---
 
 # Catalog entrypoints
 
-The reusable [entrypoint authoring](../../src/skills/documentation-authoring/references/entrypoints.md) and [index authoring](../../src/skills/documentation-authoring/references/indexes.md) procedures are the **canonical owners** of README.md, SKILL.md, and INDEX.md authoring rules. Apply [local frontmatter](frontmatter.md) to maintained documentation here. This page lists only repository-specific paths.
+Apply the reusable [entrypoint authoring](../../src/skills/documentation-authoring/references/entrypoints.md) procedure and [local frontmatter](frontmatter.md). Catalog discovery uses existing directories and entrypoints, not separate index files.
 
-## Existing paths
+| Scope | Entrypoint |
+| --- | --- |
+| Repository | `README.md` |
+| Source and category | `src/README.md`, `src/<kind>/README.md` |
+| Documentation area | `docs/<area>/README.md` |
+| Skill | `src/skills/<name>/SKILL.md` |
+| Skill procedure | Direct link from the Skill to `references/<procedure>.md` |
 
-| Scope | Entrypoint | Manual navigation |
-| --- | --- | --- |
-| Repository | `README.md` | `src/INDEX.md` or `docs/INDEX.md` |
-| Source category | `src/<kind>/README.md` | `src/<kind>/INDEX.md` |
-| Documentation area | `docs/<area>/README.md` | `docs/<area>/INDEX.md` |
-| Multi-route Skill | `src/skills/<name>/SKILL.md` | `src/skills/<name>/references/INDEX.md` |
-| Single-workflow Skill | `src/skills/<name>/SKILL.md` | None required |
-
-Uppercase `INDEX.md` files are canonical hand-maintained navigation after migration. Do not retain competing lowercase indexes.
-
-## Local verification
-
-From the repository root, run `python3 scripts/validate_catalog.py` and `python3 scripts/validate_docs.py` when available. These validate structure, not real agent route selection or source accuracy.
+Known targets can be opened directly. For unknown targets, inspect the nearest directory and relevant metadata. Run [validation](../development/validation.md) after changes.

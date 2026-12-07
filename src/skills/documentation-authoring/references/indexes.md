@@ -1,9 +1,9 @@
 # Author consumer-oriented indexes
 
-Use an index to help readers select documents before loading them. Follow the target's naming and navigation conventions.
+Prefer native directory discovery, metadata, and direct entrypoint links. Create or maintain a separate index only when the target requires one or it solves a concrete discovery problem. Follow the target's naming and generation conventions.
 
-**INDEX.md is a hand-maintained, index-only Markdown navigator.** Use descriptive links grouped by reader intent. Explain when to read each item; never guess from its filename. Omit tutorials, repeated policies, and copied inventories. Never attach an auto-generation script to INDEX.md.
+For a manual index, use descriptive links grouped by reader intent. Explain when to read each item; never guess from its filename. Omit repeated policies, tutorials, and copied inventories. Do not add a generator to a manual index.
 
-When a target adopts uppercase INDEX.md, update inbound links and remove the old lowercase path. Keep one canonical index per navigation role; do not duplicate an existing inventory. Update links and descriptions when destinations or responsibilities change.
+Keep one canonical navigation source per role; do not duplicate an existing inventory. On removal or rename, repair inbound links and document compatibility impact.
 
-Consumers select using descriptions and load the chosen page only. A navigation description is not factual verification. Do not create an index if the existing entrypoint or directory is sufficient.
+Consumers select using descriptions and load the chosen page only. Navigation is not factual verification.

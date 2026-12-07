@@ -22,7 +22,7 @@ python3 scripts/validate_docs.py
 python3 -m unittest discover -s tests/scripts -v
 ```
 
-The document validator checks frontmatter structure, a single H1, local Markdown file targets and directory-index coverage. It does not check external links, anchors, technical accuracy, full Markdown rendering or downstream behavior. Review those separately.
+The document validator checks frontmatter structure, a single H1, local Markdown file targets and directory README presence. It does not check external links, anchors, technical accuracy, full Markdown rendering or downstream behavior. Review those separately.
 
 ## Review output
 

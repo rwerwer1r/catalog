@@ -21,7 +21,7 @@ class AuthoringContractTests(unittest.TestCase):
                 entry = (SKILLS / name / "SKILL.md").read_text()
                 self.assertIn("Relevance gate", entry)
                 self.assertIn("Use only for", entry)
-                self.assertIn("references/INDEX.md)", entry)
+                self.assertIn("(references/", entry)
                 self.assertIn("stop here", entry)
 
     def test_known_targets_do_not_force_index_rediscovery(self):
@@ -29,10 +29,10 @@ class AuthoringContractTests(unittest.TestCase):
         asset = SKILLS / "agent-asset-authoring" / "references"
         maintain = (docs / "maintain.md").read_text(encoding="utf-8")
         review = (asset / "review.md").read_text(encoding="utf-8")
-        routes = (docs / "INDEX.md").read_text(encoding="utf-8")
+        routes = (docs.parent / "SKILL.md").read_text(encoding="utf-8")
         self.assertIn("known target directly", maintain)
-        self.assertIn("nearest index only when", review)
-        self.assertIn("Create, revise, or audit README.md", routes)
+        self.assertIn("nearest directory or entrypoint only when", review)
+        self.assertIn("(references/entrypoints.md)", routes)
 
     def test_external_asset_reuse_checks_rights_and_trust(self):
         author = (
@@ -48,10 +48,10 @@ class AuthoringContractTests(unittest.TestCase):
         }
         for name, files in expected.items():
             with self.subTest(skill=name):
-                routes = (SKILLS / name / "references" / "INDEX.md").read_text()
+                routes = (SKILLS / name / "SKILL.md").read_text()
                 self.assertIn("only", routes.lower())
                 for file in files:
-                    self.assertIn(f"({file})", routes)
+                    self.assertIn(f"(references/{file})", routes)
 
 
 if __name__ == "__main__":
