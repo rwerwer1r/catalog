@@ -1,106 +1,55 @@
-"""Structural contracts for evidence-led debate and review without forced findings.
-
-These tests verify documented gates, not simulated agent reasoning quality.
-"""
+"""Static contracts for compact two-role Skills, not agent behavior tests."""
 import unittest
 from pathlib import Path
 
 
-ROOT = Path(__file__).resolve().parents[2]
-SKILLS = ROOT / "src" / "skills" / "rulesync"
+SKILLS = Path(__file__).resolve().parents[2] / "src" / "skills" / "rulesync"
 
 
 class PerspectiveContracts(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
-        cls.debate = {
-            p.name: p.read_text(encoding="utf-8")
-            for p in (SKILLS / "self-debate").rglob("*.md")
-        }
-        cls.review = {
-            p.name: p.read_text(encoding="utf-8")
-            for p in (SKILLS / "self-review").rglob("*.md")
+        cls.entries = {
+            name: (SKILLS / name / "SKILL.md").read_text(encoding="utf-8")
+            for name in ("tj-review", "tj-debate")
         }
 
-    def test_discovery_metadata_and_lightweight_gates(self):
-        for name, pages in (("self-debate", self.debate), ("self-review", self.review)):
+    def test_single_workflow_packaging(self):
+        for name in self.entries:
             with self.subTest(skill=name):
-                entry = pages["SKILL.md"]
-                self.assertIn(f"name: {name}", entry)
-                self.assertIn("description:", entry)
-                self.assertIn("Relevance gate", entry)
-                self.assertIn("(references/", entry)
-                self.assertIn("stop here", entry.lower())
+                self.assertFalse((SKILLS / name / "references").exists())
+                self.assertFalse((SKILLS / name.removeprefix("tj-")).exists())
+                self.assertFalse((SKILLS / f"self-{name.removeprefix('tj-')}").exists())
 
-    def test_routes_are_selective_and_targets_exist(self):
-        expected = (
-            (self.debate, ("frame.md", "examine.md", "resolve.md")),
-            (self.review, ("scope.md", "inspect.md", "adjudicate.md")),
-        )
-        for pages, targets in expected:
-            routes = pages["SKILL.md"]
-            self.assertIn("only", routes.lower())
-            for path in targets:
-                with self.subTest(path=path):
-                    self.assertIn(f"(references/{path})", routes)
-                    self.assertIn(path, pages)
+    def test_ordered_two_role_protocol(self):
+        for name, entry in self.entries.items():
+            with self.subTest(skill=name):
+                stages = ("Proponent", "Challenger", "Cross-examine", "Synthesis")
+                offsets = [entry.index(stage) for stage in stages]
+                self.assertEqual(offsets, sorted(offsets))
+                self.assertIn("within one agent", entry)
 
-    def test_debate_prohibits_manufactured_disagreement(self):
-        entry = self.debate["SKILL.md"]
-        frame = self.debate["frame.md"]
-        examine = self.debate["examine.md"]
-        resolve = self.debate["resolve.md"]
-        self.assertIn("no credible opposition", entry)
-        self.assertIn("disagreement gate", frame)
-        self.assertIn("Prune", frame)
-        self.assertIn("forcing equal plausibility", examine)
-        self.assertIn("no substantive disagreement identified", resolve)
-        self.assertIn("zero new objections", resolve)
-        self.assertIn("Do not force a contest", resolve)
-
-    def test_review_prohibits_manufactured_findings(self):
-        entry = self.review["SKILL.md"]
-        scope = self.review["scope.md"]
-        inspect = self.review["inspect.md"]
-        adjudicate = self.review["adjudicate.md"]
-        self.assertIn("Passing without actionable findings is legitimate", entry)
-        self.assertIn("necessity gate", scope)
-        self.assertIn("Challenge the candidate criticism", inspect)
-        self.assertIn("no actionable findings in the reviewed scope", adjudicate)
-        self.assertIn("no change", adjudicate)
-        self.assertIn("zero confirmed issues", adjudicate)
-
-    def test_criticism_has_evidence_and_uncertainty_gate(self):
-        debate = self.debate["examine.md"] + self.debate["resolve.md"]
-        review = self.review["inspect.md"] + self.review["adjudicate.md"]
-        self.assertIn("disconfirm", debate)
-        self.assertIn("unresolved", debate)
-        self.assertIn("Try to disprove", review)
-        self.assertIn("unresolved", review)
-        self.assertIn("not verified", review)
-
-    def test_no_fake_independent_reviewers_or_fixed_quotas(self):
-        for pages in (self.debate, self.review):
-            combined = "\n".join(pages.values())
-            self.assertIn("independent", combined)
-            self.assertIn("no", combined.lower())
-            self.assertIn("quota", combined.lower())
-            self.assertIn("material", combined.lower())
+    def test_challenge_and_evidence_boundaries(self):
+        for name, entry in self.entries.items():
+            with self.subTest(skill=name):
+                self.assertIn("disprov", entry)
+                self.assertIn("unresolved", entry)
+                self.assertIn("authorized check", entry)
+        self.assertIn("counter-hypotheses", self.entries["tj-review"])
+        self.assertIn("Zero findings", self.entries["tj-review"])
+        self.assertIn("third option", self.entries["tj-debate"])
 
     def test_optional_integration_into_outer_loop(self):
         loop = (SKILLS / "general-purpose-loop" / "references" / "cycle.md").read_text(encoding="utf-8")
-        self.assertIn("(../../self-debate/SKILL.md)", loop)
-        self.assertIn("(../../self-review/SKILL.md)", loop)
+        self.assertIn("(../../tj-debate/SKILL.md)", loop)
+        self.assertIn("(../../tj-review/SKILL.md)", loop)
         self.assertIn("optionally use", loop)
-        self.assertIn("do not invoke them merely", loop)
 
-    def test_portable_without_named_person_or_workspace(self):
-        for name, pages in (("self-debate", self.debate), ("self-review", self.review)):
-            for filename, content in pages.items():
-                with self.subTest(skill=name, path=filename):
-                    self.assertNotIn("mols", content.lower())
-                    self.assertNotIn("rwerwer1r", content.lower())
-                    self.assertNotIn("github.com/", content.lower())
+    def test_portability(self):
+        for name, entry in self.entries.items():
+            with self.subTest(skill=name):
+                for private in ("mols", "rwerwer1r", "github.com/"):
+                    self.assertNotIn(private, entry.lower())
 
 
 if __name__ == "__main__":
