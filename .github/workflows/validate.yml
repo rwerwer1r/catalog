@@ -20,12 +20,8 @@ jobs:
       - uses: jdx/mise-action@v5
         with:
           version: '2026.12.5'
-      - name: Verify managed tools
+      - name: Verify maintenance tasks
         run: |
-          mise exec -- rulesync --version
-          mise exec -- biome --version
-          mise exec -- bun --version
-          mise exec -- lefthook version
           mise run --dry-run update
           mise run format
           git diff --exit-code -- rulesync.jsonc
@@ -38,7 +34,7 @@ jobs:
           rm -f -- AGENTS.md
           rm -rf -- .agents/skills
           mise run setup
-          test -f "$(git rev-parse --git-path hooks/pre-commit)"
+          mise run --skip-tools check
           git diff --exit-code -- AGENTS.md .agents/skills/
           test -z "$(git status --porcelain)"
           test -z "$(git ls-files -- .agents/ ':!.agents/skills/' .codex/ .github/copilot-instructions.md .github/instructions/ .github/skills/ .github/agents/ .github/prompts/)"
@@ -107,6 +103,10 @@ jobs:
             # Exercise the real installed hook, including a partially staged file.
             cp "$catalog"/mise.toml "$catalog"/lefthook.yml "$catalog"/.editorconfig .
             mise trust
+            if mise exec -- lefthook check-install; then
+              echo "Expected missing hook before installation" >&2
+              exit 1
+            fi
             mise exec -- lefthook install
             printf '%s\n' '{' '  "staged":1,' '  "a": 0,' '  "b": 0,' '  "c": 0,' '  "d": 0,' '  "e": 0,' '  "unstaged": 0' '}' > hook-fixture.jsonc
             git add hook-fixture.jsonc

@@ -26,12 +26,13 @@ Run from the repository root with mise installed:
 | `mise run update` | Upgrade project tool versions and update their pins; review the diff and align the Rulesync schema URL if its version changes |
 | `mise run sync` | Regenerate local Rulesync assets |
 | `mise run format` | Apply Biome formatting and safe lint fixes to `rulesync.jsonc` |
+| `mise run check` | Check mise, Git, Python 3.11+, the pinned tools, and Lefthook configuration and installation |
 
-`setup` relies on mise's native automatic tool installation. Lefthook applies Biome's safe fixes to staged JSON/JSONC files only and restages them. Full validation remains in CI; hooks do not run upgrades or Rulesync generation. There are no declared external Rulesync sources or Bun package dependencies to install or update.
+`setup` relies on mise's native automatic tool installation. Run `mise run --skip-tools check` to diagnose the existing environment without task-triggered tool installation. The check fails if required tools or hooks are missing; run `setup` to prepare them. Use `mise doctor` separately for shell activation diagnostics. Lefthook applies Biome's safe fixes to staged JSON/JSONC files only and restages them. Full validation remains in CI; hooks do not run upgrades or Rulesync generation. There are no declared external Rulesync sources or Bun package dependencies to install or update.
 
 ## Rulesync generation
 
-Run `mise run setup`, `mise run format`, and `mise run sync` as needed. Check `git diff --exit-code -- AGENTS.md .agents/skills/` and `git status --porcelain` for projection drift. CI uses the same pinned tools in `mise.toml`, verifies their executables and tasks, and exercises the installed pre-commit hook in an isolated Git repository. Tool upgrades are not performed automatically by CI. CI rebuilds standard projections from clean inputs in a disposable checkout to detect stale, missing or changed generated files. The smoke test installs the reusable assets from the checked-out revision through native Rulesync Git transport into a temporary consumer, verifies the lockfile with `install --frozen`, and checks generation, supporting files, and Git tracking boundaries. No production consumer repository is modified.
+Run `mise run setup`, `mise run format`, and `mise run sync` as needed. Check `git diff --exit-code -- AGENTS.md .agents/skills/` and `git status --porcelain` for projection drift. CI uses the same pinned tools in `mise.toml`, runs the shared `check` task after `setup`, and exercises the installed pre-commit hook in an isolated Git repository. Tool upgrades are not performed automatically by CI. CI rebuilds standard projections from clean inputs in a disposable checkout to detect stale, missing or changed generated files. The smoke test installs the reusable assets from the checked-out revision through native Rulesync Git transport into a temporary consumer, verifies the lockfile with `install --frozen`, and checks generation, supporting files, and Git tracking boundaries. No production consumer repository is modified.
 
 ## Manual and behavioral review
 
