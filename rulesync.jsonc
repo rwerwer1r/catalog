@@ -1,0 +1,29 @@
+{
+  "$schema": "https://github.com/dyoshikawa/rulesync/releases/download/v43.20.0/config-schema.json",
+  "targets": {
+    "agentsmd": [
+      "rules"
+    ],
+    "copilot": [
+      "rules",
+      "skills",
+      "subagents",
+      "commands"
+    ],
+    "antigravity-cli": [
+      "rules",
+      "skills",
+      "subagents",
+      "commands"
+    ],
+    "codexcli": [
+      "rules",
+      "skills",
+      "subagents"
+    ],
+    "agentsskills": [
+      "skills"
+    ]
+  },
+  "delete": false
+}

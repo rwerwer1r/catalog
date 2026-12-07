@@ -1,3 +1,10 @@
+---
+root: false
+targets: ["*"]
+description: "Shared authority, scope and safety constraints for repository changes."
+globs: ["**/*"]
+---
+
 # Repository workflow
 
 **Use when:** applying shared constraints to repository changes.

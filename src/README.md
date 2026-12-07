@@ -1,3 +1,5 @@
 # Reusable source
 
-Canonical assets are organized as [Skills](skills/README.md), [rules](rules/README.md), [references](references/README.md), [agents](agents/README.md), [modules](modules/README.md), and [templates](templates/README.md). Discover items in the actual category directory; load only relevant entrypoints.
+Rulesync-native exports live in [rulesync/](rulesync/README.md). Independent [references](references/README.md) and [templates](templates/README.md) are not Rulesync features; consume them explicitly.
+
+Discover assets by their paths and entrypoint metadata. Repository-local Rulesync source is separate at `.rulesync/`.
