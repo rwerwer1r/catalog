@@ -102,6 +102,8 @@ jobs:
             diff <(find .agents/skills -type f | LC_ALL=C sort) <(git ls-files -- .agents/skills/)
             git ls-files --error-unmatch -- rulesync.lock >/dev/null
             test -z "$(git ls-files -- .agents/ ':!.agents/skills/' .codex/ .github/ .rulesync/skills/.curated/ .rulesync/rules/.curated/)"
+            # Seed Git history so Lefthook can back up partially staged changes.
+            git -c user.name="Catalog CI" -c user.email="ci@example.invalid" commit -qm "Initialize fixture"
             # Exercise the real installed hook, including a partially staged file.
             cp "$catalog"/mise.toml "$catalog"/lefthook.yml "$catalog"/.editorconfig .
             mise trust
