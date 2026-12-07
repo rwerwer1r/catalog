@@ -29,7 +29,7 @@ Avoid directory hierarchies created only for anticipated future content. Split a
 
 ## Naming and structure
 
-Use lowercase kebab-case names for topic pages, `README.md` for introductions and necessary direct links. Reusable [entrypoint guidance](../../src/rulesync/skills/documentation-authoring/references/entrypoints.md) owns the authoring contract. Use descriptive headings. Prefer stable conceptual names over dates, vague labels (`misc`, `notes`, `new`) or author names. Do not encode a release version into the filename unless multiple versions must be maintained concurrently.
+Use lowercase kebab-case names for topic pages, `README.md` for introductions and necessary direct links. Reusable [entrypoint guidance](../../src/skills/rulesync/documentation-authoring/references/entrypoints.md) owns the authoring contract. Use descriptive headings. Prefer stable conceptual names over dates, vague labels (`misc`, `notes`, `new`) or author names. Do not encode a release version into the filename unless multiple versions must be maintained concurrently.
 
 Keep the path from `README.md` to a typical page short: repository README → relevant domain → topic. Link nearby detail pages from their owner instead of forcing unrelated readers through a large global index. See [local entrypoint paths](entrypoints.md).
 
