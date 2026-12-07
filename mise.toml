@@ -19,7 +19,7 @@ run = "rulesync generate"
 
 [tasks.format]
 description = "Apply safe formatting and lint fixes"
-run = "biome check --write --use-editorconfig=true rulesync.jsonc"
+run = "biome check --write ."
 
 [tasks.check]
 description = "Check development tools and Git hook setup"

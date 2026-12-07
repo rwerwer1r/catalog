@@ -4,5 +4,5 @@ pre-commit:
   jobs:
     - name: biome
       glob: "*.{json,jsonc}"
-      run: mise exec -- biome check --write --use-editorconfig=true {staged_files}
+      run: mise exec -- biome check --write --no-errors-on-unmatched {staged_files}
       stage_fixed: true

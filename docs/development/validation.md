@@ -25,10 +25,10 @@ Run from the repository root with mise installed:
 | `mise run setup` | Install the pinned tools, generate agent assets, and install Git hooks |
 | `mise run update` | Upgrade project tool versions and update their pins; review the diff and align the Rulesync schema URL if its version changes |
 | `mise run sync` | Regenerate local Rulesync assets |
-| `mise run format` | Apply Biome formatting and safe lint fixes to `rulesync.jsonc` |
+| `mise run format` | Apply Biome formatting and safe lint fixes to authored JSON/JSONC |
 | `mise run check` | Check mise, Git, Python 3.11+, the pinned tools, and Lefthook configuration and installation |
 
-`setup` relies on mise's native automatic tool installation. Run `mise run --skip-tools check` to diagnose the existing environment without task-triggered tool installation. The check fails if required tools or hooks are missing; run `setup` to prepare them. Use `mise doctor` separately for shell activation diagnostics. Lefthook applies Biome's safe fixes to staged JSON/JSONC files only and restages them. Full validation remains in CI; hooks do not run upgrades or Rulesync generation. There are no declared external Rulesync sources or Bun package dependencies to install or update.
+`setup` relies on mise's native automatic tool installation. Run `mise run --skip-tools check` to diagnose the existing environment without task-triggered tool installation. The check fails if required tools or hooks are missing; run `setup` to prepare them. Use `mise doctor` separately for shell activation diagnostics. Lefthook applies Biome's safe fixes to staged JSON/JSONC files only and restages them. Both paths use `biome.jsonc`: inherit Git ignores, force-ignore generated agent assets (including tracked standard skills), curated installs, lockfiles, cache, temporary and system paths, and reuse `.editorconfig`. Commits containing only excluded files must not fail. Full validation remains in CI; hooks do not run upgrades or Rulesync generation. There are no declared external Rulesync sources or Bun package dependencies to install or update.
 
 ## Rulesync generation
 

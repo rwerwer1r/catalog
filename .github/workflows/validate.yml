@@ -24,7 +24,7 @@ jobs:
         run: |
           mise run --dry-run update
           mise run format
-          git diff --exit-code -- rulesync.jsonc
+          git diff --exit-code
       - name: Rulesync generation and export installation smoke test
         shell: bash
         run: |
@@ -101,7 +101,7 @@ jobs:
             # Seed Git history so Lefthook can back up partially staged changes.
             git -c user.name="Catalog CI" -c user.email="ci@example.invalid" commit -qm "Initialize fixture"
             # Exercise the real installed hook, including a partially staged file.
-            cp "$catalog"/mise.toml "$catalog"/lefthook.yml "$catalog"/.editorconfig .
+            cp "$catalog"/mise.toml "$catalog"/lefthook.yml "$catalog"/biome.jsonc "$catalog"/.editorconfig .
             mise trust
             if mise exec -- lefthook check-install; then
               echo "Expected missing hook before installation" >&2
@@ -115,4 +115,32 @@ jobs:
             git show HEAD:hook-fixture.jsonc | grep -Fq '"staged": 1'
             git show HEAD:hook-fixture.jsonc | grep -Fq '"unstaged": 0'
             grep -Fq '"unstaged": 2' hook-fixture.jsonc
+            # Verify shared exclusions in full formatting and an excluded-only commit.
+            ignored=(
+              .rulesync/skills/.curated/ignore-fixture/data.jsonc
+              .agents/skills/ignore-fixture/data.jsonc
+              .codex/data.jsonc
+              .github/skills/ignore-fixture/data.jsonc
+              .cache/data.jsonc
+              tmp/data.jsonc
+              generated/data.jsonc
+              rulesync-npm.lock.json
+              rulesync.local.jsonc
+            )
+            for file in "${ignored[@]}"; do
+              mkdir -p "$(dirname "$file")"
+              printf '{"ignored":1}\n' > "$file"
+            done
+            printf '{"authored":1}\n' > authored.jsonc
+            mise run format
+            grep -Fq '"authored": 1' authored.jsonc
+            for file in "${ignored[@]}"; do
+              test "$(cat "$file")" = '{"ignored":1}'
+            done
+            git add -f -- "${ignored[@]}"
+            git -c user.name="Catalog CI" -c user.email="ci@example.invalid" commit -qm "Verify ignored-only hook"
+            for file in "${ignored[@]}"; do
+              test "$(git show "HEAD:$file")" = '{"ignored":1}'
+              test "$(cat "$file")" = '{"ignored":1}'
+            done
           )
