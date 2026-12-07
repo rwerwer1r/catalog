@@ -12,6 +12,10 @@ __pycache__/
 /mise.*.local.toml
 /mise.*.local.lock
 
+# Local Lefthook overrides
+/lefthook-local.yml
+/lefthook-local.yaml
+
 # Rulesync local configuration and installed sources
 /rulesync.local.jsonc
 /.rulesync/**/.curated/

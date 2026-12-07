@@ -6,7 +6,7 @@ import unittest
 from pathlib import Path
 
 
-SKILL = Path(__file__).resolve().parents[2] / "src" / "rulesync" / "skills" / "general-purpose-loop"
+SKILL = Path(__file__).resolve().parents[2] / "src" / "skills" / "rulesync" / "general-purpose-loop"
 
 
 class GeneralPurposeLoopContractTests(unittest.TestCase):
@@ -66,7 +66,6 @@ class GeneralPurposeLoopContractTests(unittest.TestCase):
         for filename, page in self.pages.items():
             with self.subTest(filename=filename):
                 self.assertNotIn("src/skills/", page)
-                self.assertNotIn("src/rulesync/skills/", page)
                 self.assertNotIn("github.com/", page)
 
 

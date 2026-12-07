@@ -1,5 +1,10 @@
 # Reusable source
 
-Rulesync-native exports live in [rulesync/](rulesync/README.md). Independent [references](references/README.md) and [templates](templates/README.md) are not Rulesync features; consume them explicitly.
+Use `src/<type>/<vendor>/` for canonical reusable assets. Discover packages by directory and entrypoint metadata.
 
-Discover assets by their paths and entrypoint metadata. Repository-local Rulesync source is separate at `.rulesync/`.
+- Rulesync: [skills](skills/rulesync/), [rules](rules/rulesync/), [subagents](subagents/rulesync/).
+- Vendor-neutral (`common`): [references](references/common/), [templates](templates/common/).
+
+`rulesync` names the source format; `common` identifies assets without a vendor format. Add other vendors only when real assets require a supported format. The subagent directory is ready for publication; it contains no published role yet.
+
+Repository-local Rulesync source remains in `.rulesync/`. See [consumption](../docs/development/consumption.md).

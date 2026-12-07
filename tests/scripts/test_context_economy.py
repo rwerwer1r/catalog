@@ -7,7 +7,7 @@ import unittest
 from pathlib import Path
 
 
-SKILLS = Path(__file__).resolve().parents[2] / "src" / "rulesync" / "skills"
+SKILLS = Path(__file__).resolve().parents[2] / "src" / "skills" / "rulesync"
 ROUTES = {
     "agent-asset-authoring": ("author.md", "review.md"),
     "documentation-authoring": ("entrypoints.md", "indexes.md", "write.md", "maintain.md"),

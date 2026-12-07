@@ -6,7 +6,7 @@ description: "Define the catalog's purpose, source directory ownership, and repo
 
 ## Purpose
 
-`rwerwer1r/catalog` maintains reusable components for other repositories: Rulesync skills and rules, independent references and templates. Documentation and checks support this source library. This repository is not an application, worklog, installer or controller of consumer repositories.
+`rwerwer1r/catalog` maintains reusable components for other repositories: Rulesync skills, rules and subagents, independent references and templates. Documentation and checks support this source library. This repository is not an application, worklog, installer or controller of consumer repositories.
 
 ## Canonical structure
 
@@ -14,13 +14,16 @@ description: "Define the catalog's purpose, source directory ownership, and repo
 | --- | --- |
 | `.rulesync/<type>/` | Repository-local Rulesync sources; never exported |
 | `rulesync.jsonc` | Local generation targets and features |
-| `mise.toml` | Shared development tool versions |
+| `mise.toml` | Pinned development tools and tasks |
+| `lefthook.yml` | Native staged-file Git hooks |
+| `biome.jsonc` | Shared formatting and file exclusion policy |
 | `AGENTS.md`, `.agents/skills/` | Tracked standard rule and Agent Skills projections |
-| `src/rulesync/skills/` | Reusable Agent Skills packages |
-| `src/rulesync/rules/` | Reusable Rulesync rules |
-| `src/references/` | Reusable knowledge and technical contracts |
-| `src/templates/` | Document templates |
-| `src/README.md`, `src/rulesync/README.md` | Source discovery; native feature directories contain assets only |
+| `src/skills/rulesync/` | Reusable Agent Skills packages |
+| `src/rules/rulesync/` | Reusable Rulesync rules |
+| `src/subagents/rulesync/` | Reusable Rulesync subagents |
+| `src/references/common/` | Reusable knowledge and technical contracts |
+| `src/templates/common/` | Document templates |
+| `src/README.md` | Source discovery; native feature directories contain assets only |
 | `docs/` | Repository policies, development and agent maintenance guidance |
 | `scripts/`, `tests/scripts/` | Verification utilities and tests |
 | `.github/workflows/` | Repository CI |
@@ -31,7 +34,7 @@ description: "Define the catalog's purpose, source directory ownership, and repo
 
 - Keep assets reusable and independent of any single consumer's private work.
 - Do not commit credentials, personal data, private workspace exports, provider-specific generated projections or transient records.
-- Add native feature directories only when real assets exist; use Rulesync's names and file formats. Do not publish repository-local instructions or non-native feature placeholders as Rulesync inputs.
+- Use the type/vendor layout and native formats. Add a vendor only with a validated format and real assets; an empty reserved subagent directory may use an empty `.gitkeep`, never an installable Markdown placeholder. Do not export repository-local instructions.
 - Apply [asset policy](assets.md) for source entries, [documentation policy](documentation.md) for docs and [language policy](language.md) for English.
 - Maintain affected direct links and tests whenever the source structure changes.
 

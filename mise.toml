@@ -2,3 +2,35 @@
 "github:dyoshikawa/rulesync" = "43.20.0"
 biome = "2.6.9"
 bun = "1.4.5"
+lefthook = "2.3.1"
+
+[tasks.setup]
+description = "Generate agent assets and install Git hooks"
+depends = ["sync"]
+run = "lefthook install"
+
+[tasks.update]
+description = "Upgrade project tool versions"
+run = "mise upgrade --bump --no-global"
+
+[tasks.sync]
+description = "Generate agent assets"
+run = "rulesync generate"
+
+[tasks.format]
+description = "Apply safe formatting and lint fixes"
+run = "biome check --write ."
+
+[tasks.check]
+description = "Check development tools and Git hook setup"
+run = [
+  "mise --version",
+  "git --version",
+  'python3 -c "import sys; print(sys.version); sys.exit(sys.version_info < (3, 11))"',
+  "mise which rulesync && rulesync --version",
+  "mise which biome && biome --version",
+  "mise which bun && bun --version",
+  "mise which lefthook && lefthook version",
+  "lefthook validate",
+  "lefthook check-install",
+]

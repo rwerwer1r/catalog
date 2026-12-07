@@ -5,7 +5,7 @@ from pathlib import Path
 from urllib.parse import unquote
 
 KINDS = ("references", "templates")
-RULESYNC_KINDS = ("skills", "rules")
+RULESYNC_KINDS = ("skills", "rules", "subagents")
 NAME = re.compile(r"^[a-z][a-z0-9]*(?:-[a-z0-9]+)*$")
 
 
@@ -126,7 +126,6 @@ def validate(root: Path) -> list[str]:
     root = root.resolve()
     errors = []
     source = root / "src"
-    exports = source / "rulesync"
     local = root / ".rulesync"
 
     def read_markdown(path: Path) -> str:
@@ -161,51 +160,64 @@ def validate(root: Path) -> list[str]:
         if not re.search(r"^description:\s*\S", metadata, re.MULTILINE):
             errors.append(f"{path.relative_to(root)}: missing Rulesync rule description")
 
-    def validate_native(folder: Path, *, internal: bool = False) -> None:
-        allowed = set(RULESYNC_KINDS)
-        if not internal:
-            allowed.add("README.md")
-        validate_children(folder, allowed)
-        for kind in RULESYNC_KINDS:
-            category = folder / kind
-            if not category.exists() and internal and kind == "skills":
+    def validate_subagent(path: Path) -> None:
+        content = read_markdown(path)
+        if not content:
+            return
+        match = SKILL_FRONTMATTER.match(content)
+        if not match:
+            errors.append(f"{path.relative_to(root)}: missing Rulesync subagent frontmatter")
+            return
+        metadata = match.group(1)
+        names = re.findall(r"^name:[ \t]*(.*)$", metadata, re.MULTILINE)
+        descriptions = re.findall(r"^description:[ \t]*(.*)$", metadata, re.MULTILINE)
+        if len(names) != 1 or names[0].strip().strip("\"'") != path.stem:
+            errors.append(f"{path.relative_to(root)}: invalid or mismatched subagent name")
+        if len(descriptions) != 1 or not descriptions[0].strip().strip("\"'"):
+            errors.append(f"{path.relative_to(root)}: missing or invalid subagent description")
+
+    def validate_native_category(category: Path, kind: str, *, internal: bool = False) -> None:
+        if not category.exists() and internal and kind != "rules":
+            return
+        if not category.is_dir() or category.is_symlink():
+            errors.append(f"{category.relative_to(root)}: missing or unsafe native category")
+            return
+        for item in sorted(category.iterdir()):
+            # Curated inputs are managed by Rulesync, not authored source.
+            if internal and item.name == ".curated" and item.is_dir() and not item.is_symlink():
                 continue
-            if not category.is_dir() or category.is_symlink():
-                errors.append(f"{category.relative_to(root)}: missing or unsafe native category")
+            if item.is_symlink():
+                errors.append(f"{item.relative_to(root)}: symlinks are not allowed")
                 continue
-            for item in sorted(category.iterdir()):
-                # Rulesync-managed external installs are not authored source.
-                if internal and item.name == ".curated" and item.is_dir() and not item.is_symlink():
+            if not internal and kind == "subagents" and item.name == ".gitkeep":
+                if item.is_file() and item.stat().st_size == 0:
                     continue
-                if item.is_symlink():
-                    errors.append(f"{item.relative_to(root)}: symlinks are not allowed")
+            if kind != "skills":
+                if not item.is_file() or item.suffix != ".md" or not NAME.fullmatch(item.stem):
+                    errors.append(f"{item.relative_to(root)}: invalid asset filename")
                     continue
                 if kind == "rules":
-                    if not item.is_file() or item.suffix != ".md" or not NAME.fullmatch(item.stem):
-                        errors.append(f"{item.relative_to(root)}: invalid asset filename")
-                        continue
                     validate_rule(item, is_root=internal and item.name == "overview.md")
                 else:
-                    if not item.is_dir() or not NAME.fullmatch(item.name):
-                        errors.append(f"{item.relative_to(root)}: unexpected Skill entry")
-                        continue
-                    for child in item.rglob("*"):
-                        if child.is_symlink():
-                            errors.append(f"{child.relative_to(root)}: symlinks are not allowed")
-                        if child.name.casefold() in {"index.md", "index.tsv"}:
-                            errors.append(f"{child.relative_to(root)}: remove standalone index; use direct discovery")
-                    entry = item / "SKILL.md"
-                    if not entry.is_file() or entry.is_symlink():
-                        errors.append(f"{entry.relative_to(root)}: missing or unsafe asset entrypoint")
-                        continue
-                    read_markdown(entry)
-                    errors.extend(_skill_errors(item, root))
-        if internal and not (folder / "rules/overview.md").is_file():
-            errors.append(".rulesync/rules/overview.md: missing local root rule")
+                    validate_subagent(item)
+                continue
+            if not item.is_dir() or not NAME.fullmatch(item.name):
+                errors.append(f"{item.relative_to(root)}: unexpected Skill entry")
+                continue
+            for child in item.rglob("*"):
+                if child.is_symlink():
+                    errors.append(f"{child.relative_to(root)}: symlinks are not allowed")
+                if child.name.casefold() in {"index.md", "index.tsv"}:
+                    errors.append(f"{child.relative_to(root)}: remove standalone index; use direct discovery")
+            entry = item / "SKILL.md"
+            if not entry.is_file() or entry.is_symlink():
+                errors.append(f"{entry.relative_to(root)}: missing or unsafe asset entrypoint")
+                continue
+            read_markdown(entry)
+            errors.extend(_skill_errors(item, root))
 
     read_markdown(source / "README.md")
-    read_markdown(exports / "README.md")
-    validate_children(source, {"README.md", "rulesync", *KINDS})
+    validate_children(source, {"README.md", *KINDS, *RULESYNC_KINDS})
     for path in sorted(source.rglob("*")):
         if path.name.casefold() in {"index.md", "index.tsv"}:
             errors.append(f"{path.relative_to(root)}: remove standalone index; use direct discovery")
@@ -214,24 +226,32 @@ def validate(root: Path) -> list[str]:
 
     for kind in KINDS:
         folder = source / kind
+        validate_children(folder, {"README.md", "common"})
         if not folder.is_dir() or folder.is_symlink():
-            errors.append(f"src/{kind}: missing category directory")
             continue
         readme = folder / "README.md"
         if not _has_exact_entry(readme) or not readme.is_file() or readme.is_symlink():
             errors.append(f"src/{kind}: missing or unsafe category entrypoint")
+        else:
+            read_markdown(readme)
+        common = folder / "common"
+        if not common.is_dir() or common.is_symlink():
+            errors.append(f"{common.relative_to(root)}: missing or unsafe common vendor directory")
             continue
-        read_markdown(readme)
-        for item in sorted(folder.iterdir()):
-            if item.name == "README.md" or item.name.casefold() in {"index.md", "index.tsv"}:
-                continue
+        for item in sorted(common.iterdir()):
             if item.is_symlink() or not item.is_file() or item.suffix != ".md" or not NAME.fullmatch(item.stem):
                 errors.append(f"{item.relative_to(root)}: invalid asset filename")
             else:
                 read_markdown(item)
 
-    validate_native(exports)
-    validate_native(local, internal=True)
+    validate_children(local, set(RULESYNC_KINDS))
+    for kind in RULESYNC_KINDS:
+        folder = source / kind
+        validate_children(folder, {"rulesync"})
+        validate_native_category(folder / "rulesync", kind)
+        validate_native_category(local / kind, kind, internal=True)
+    if not (local / "rules/overview.md").is_file():
+        errors.append(".rulesync/rules/overview.md: missing local root rule")
     # Rulesync can combine multiple rules into the standard projection.
     # CI regenerates from clean inputs to check its exact content and freshness.
     read_markdown(root / "AGENTS.md")
