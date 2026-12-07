@@ -160,10 +160,6 @@ def validate(root: Path) -> list[str]:
             errors.append(f"{path.relative_to(root)}: expected root: {expected_root}")
         if not re.search(r"^description:\s*\S", metadata, re.MULTILINE):
             errors.append(f"{path.relative_to(root)}: missing Rulesync rule description")
-        if is_root:
-            projection = root / "AGENTS.md"
-            if not projection.is_file() or projection.is_symlink() or content[match.end():].lstrip("\n") != projection.read_text(encoding="utf-8"):
-                errors.append("AGENTS.md: root projection differs from .rulesync/rules/overview.md")
 
     def validate_native(folder: Path, *, internal: bool = False) -> None:
         allowed = set(RULESYNC_KINDS)
@@ -236,6 +232,9 @@ def validate(root: Path) -> list[str]:
 
     validate_native(exports)
     validate_native(local, internal=True)
+    # Rulesync can combine multiple rules into the standard projection.
+    # CI regenerates from clean inputs to check its exact content and freshness.
+    read_markdown(root / "AGENTS.md")
     return errors
 
 

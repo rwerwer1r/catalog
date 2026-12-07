@@ -18,7 +18,7 @@ The PR template's validation commands must match the executable CI checks; a uni
 
 ## Rulesync generation
 
-Run `mise install` from the repository root, then `mise exec -- biome lint rulesync.jsonc` and `mise exec -- rulesync generate`. Check `git diff --exit-code -- AGENTS.md .agents/skills/` and `git status --porcelain` for projection drift. CI uses the same pinned tools in `mise.toml` and verifies their executables. The smoke test also stages the reusable native assets in a temporary consumer project and checks generation, supporting files, and that only standard generated assets are eligible for Git tracking. These checks do not install into real consumer repositories.
+Run `mise install` from the repository root, then `mise exec -- biome lint rulesync.jsonc` and `mise exec -- rulesync generate`. Check `git diff --exit-code -- AGENTS.md .agents/skills/` and `git status --porcelain` for projection drift. CI uses the same pinned tools in `mise.toml` and verifies their executables. CI rebuilds standard projections from clean inputs in a disposable checkout to detect stale, missing or changed generated files. The smoke test installs the reusable assets from the checked-out revision through native Rulesync Git transport into a temporary consumer, verifies the lockfile with `install --frozen`, and checks generation, supporting files, and Git tracking boundaries. No production consumer repository is modified.
 
 ## Manual and behavioral review
 

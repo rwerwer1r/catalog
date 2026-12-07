@@ -64,9 +64,16 @@ class SourceLayoutTests(unittest.TestCase):
         (self.root / "src/rulesync/skills/other").mkdir()
         self.assertTrue(any("missing or unsafe asset entrypoint" in e for e in validate(self.root)))
 
-    def test_local_projection_drift_fails(self):
-        (self.root / "AGENTS.md").write_text("# Changed\n")
-        self.assertTrue(any("root projection differs" in e for e in validate(self.root)))
+    def test_missing_local_projection_fails(self):
+        (self.root / "AGENTS.md").unlink()
+        self.assertTrue(any("AGENTS.md: missing or unsafe entrypoint" in e for e in validate(self.root)))
+
+    def test_local_projection_can_include_multiple_rules(self):
+        (self.root / ".rulesync/rules/extra.md").write_text(
+            "---\nroot: false\ndescription: Extra rule\n---\n\n# Extra\n"
+        )
+        (self.root / "AGENTS.md").write_text("# Local\n\n# Extra\n")
+        self.assertEqual(validate(self.root), [])
 
     def test_export_cannot_be_a_root_rule(self):
         self.rule.write_text(self.rule.read_text().replace("root: false", "root: true"))
