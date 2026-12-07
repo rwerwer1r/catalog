@@ -6,13 +6,45 @@ description: "Select, pin, integrate, and upgrade catalog assets in authorized c
 
 ## Selection
 
-When the asset path is unknown, inspect the relevant `src/<kind>/` directory and entrypoint metadata. Read the selected entrypoint and its required prerequisites directly. Choose the **smallest asset set** that solves the consumer task; do not fetch or install the entire catalog by default.
+When the asset path is unknown, inspect the relevant `src/rulesync/<type>/` or other `src/` directory and entrypoint metadata. Read the selected entrypoint and its required prerequisites directly. Choose the **smallest asset set** that solves the consumer task; do not fetch or install the entire catalog by default.
 
 ## Ownership and installation
 
 The consumer retains authority over its working tree, policies, credentials, build tools and releases. Catalog inclusion grants no permission to write to a consumer, change accounts, run remote scripts or create network connections. Confirm the intended owner and repository before integration.
 
-A consumer may copy, vendor or otherwise reference reviewed assets using its own approved tooling. This repository currently provides **no installer, package registry or automatic sync service**. Do not document an integration command as available unless it exists and has been tested.
+Rulesync-native exports use the [official Rulesync CLI](https://rulesync.dyoshikawa.com/). Select an immutable catalog revision and the required assets; do not use the repository-local `.rulesync/` as a consumer source. No custom installer or automatic sync service is provided.
+
+### Local generation
+
+Use Rulesync 43.20.0 (Node.js 22.22.0 or newer supported version). From the catalog root:
+
+```sh
+npx --yes rulesync@43.20.0 generate
+```
+
+The configured targets are `agentsmd`, `agentsskills`, `codexcli`, `antigravity-cli` (agy) and `copilot`. Only local `.rulesync/` inputs are generated; the reusable source is not implicitly installed. The root `AGENTS.md` is tracked for remote readers; all other generated outputs and curated installations are ignored. Edit the local source rule, regenerate, and commit the matching root projection. Do not enable destructive cleanup by default.
+
+### Consumer installation
+
+In the authorized consumer's `rulesync.jsonc`, declare selected assets (replace `REVISION` with a reviewed immutable Git commit):
+
+```jsonc
+{
+  "sources": [
+    {
+      "source": "rwerwer1r/catalog@REVISION:src/rulesync/skills",
+      "skills": ["general-purpose-loop", "self-review", "self-debate"]
+    },
+    {
+      "source": "rwerwer1r/catalog@REVISION",
+      "rulesPath": "src/rulesync/rules",
+      "rules": ["repository-workflow"]
+    }
+  ]
+}
+```
+
+Run `rulesync install` and `rulesync generate` in the consumer with its own targets and review the lockfile and generated outputs. Include companion Skills when required by a selected workflow; check the relative links and runtime discovery. The example illustrates documented Rulesync interfaces, not evidence of a completed installation in another repository. Independent references and templates require explicit selection outside Rulesync.
 
 ## Reproducibility
 
@@ -31,6 +63,10 @@ Before describing an asset as usable outside this repository:
 
 Review triggers, input/output contracts, changed rules, runtime assumptions, file paths and security implications before updating. Compare old and proposed behavior; run asset-specific scenarios and consumer tests. Document breaking changes and a rollback path. Retaining an old revision may be safer than unreviewed migration.
 
+## Source path migration
+
+Existing consumers must change `src/skills/<name>/` to `src/rulesync/skills/<name>/` and `src/rules/<name>.md` to `src/rulesync/rules/<name>.md`, or retain the previous reviewed pin. Empty agent and module placeholders are removed. Rulesync uses `subagents` rather than `agents` when actual reusable subagents are published.
+
 ## Navigation and Skill reference path migration
 
 For revisions with standalone navigation indexes, replace directory index links with the nearest README or actual asset path. For Skill routes, open the stable `SKILL.md` and follow its direct procedure links. Earlier root-level procedures now live under `references/`.
@@ -41,8 +77,8 @@ Removed index paths have no implicit redirects. Update consumer links and packag
 
 | Former source | Replacement |
 | --- | --- |
-| `src/rules/change-review.md` | [Software review](../../src/skills/software-review/SKILL.md) |
-| `src/rules/technical-writing.md` | [Documentation authoring](../../src/skills/documentation-authoring/SKILL.md) |
+| `src/rules/change-review.md` | [Software review](../../src/rulesync/skills/software-review/SKILL.md) |
+| `src/rules/technical-writing.md` | [Documentation authoring](../../src/rulesync/skills/documentation-authoring/SKILL.md) |
 | `src/agents/change-reviewer.md` | Software review, with an explicitly assigned role when delegation or independent review is required |
 
 The repository workflow Rule retains shared authority, scope, and safety constraints. Task procedures belong to the applicable Skill. These replacements change asset kinds; update consumer discovery or bindings rather than treating them as drop-in files. Preserve required local Rules and role permissions. For delegated review, assign the repository, candidate revision, intended behavior, and read-only review scope; review alone grants no edit, merge, or deployment authority. A Skill does not spawn an independent reviewer.

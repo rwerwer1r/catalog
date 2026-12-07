@@ -2,28 +2,26 @@
 
 ## Canonical structure
 
-The repository's `src/` directories own reusable assets. The **source path is the asset identifier**. There is no separate asset inventory.
+The repository's `src/` directories own reusable assets; `.rulesync/` is reserved for this repository's local inputs. The **source path is the asset identifier**. There is no separate asset inventory.
 
 | Kind | Entry point |
 | --- | --- |
-| Skill | `src/skills/<name>/SKILL.md` |
-| Rule | `src/rules/<name>.md` |
+| Skill | `src/rulesync/skills/<name>/SKILL.md` |
+| Rule | `src/rulesync/rules/<name>.md` |
 | Reference | `src/references/<name>.md` |
-| Agent | `src/agents/<name>.md` |
-| Module | `src/modules/<name>/README.md` |
 | Template | `src/templates/<name>.md` |
 
-Use lowercase kebab-case names. Discover assets through the actual source directory and entrypoint metadata. A Skill or module may keep supporting files inside its own directory.
+Use lowercase kebab-case names. Discover assets through the actual source directory and entrypoint metadata. A Skill may keep supporting files inside its own directory. Rulesync rules use tool-neutral frontmatter; independent references and templates are not Rulesync features. Add other native feature types only when an actual asset requires them.
 
 ## Content contract
 
 Each asset explains its purpose and the requirements necessary to use it. Operational assets should state triggers, inputs, outputs, dependencies and limitations. Avoid hidden setup, implicit permissions or internal-only context.
 
-Each `SKILL.md` uses Agent Skills discovery metadata: `name` matches the Skill directory and `description` states when it applies. The reusable [documentation-authoring entrypoint guidance](../skills/documentation-authoring/references/entrypoints.md) owns reader-facing structure and metadata usage. See the [Agent Skills specification](https://agentskills.io/specification) for the full metadata contract.
+Each `SKILL.md` uses Agent Skills discovery metadata: `name` matches the Skill directory and `description` states when it applies. The reusable [documentation-authoring entrypoint guidance](../rulesync/skills/documentation-authoring/references/entrypoints.md) owns reader-facing structure and metadata usage. See the [Agent Skills specification](https://agentskills.io/specification) for the full metadata contract.
 
 ## Entrypoints and on-demand routing
 
-Apply the [documentation-authoring entrypoint procedure](../skills/documentation-authoring/references/entrypoints.md) to README.md and SKILL.md. A Skill links directly to selected procedures in its own `references/` directory.
+Apply the [documentation-authoring entrypoint procedure](../rulesync/skills/documentation-authoring/references/entrypoints.md) to README.md and SKILL.md. A Skill links directly to selected procedures in its own `references/` directory.
 
 These are the catalog's packaging conventions, not mandatory layouts for other repositories. Published entrypoint paths must remain stable when consumers may rely on them.
 

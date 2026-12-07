@@ -6,19 +6,20 @@ description: "Define the catalog's purpose, source directory ownership, and repo
 
 ## Purpose
 
-`rwerwer1r/catalog` maintains reusable components for other repositories: Skills, rules, references, agent roles, modules and templates. Documentation and checks support this source library. This repository is not an application, worklog, installer or controller of consumer repositories.
+`rwerwer1r/catalog` maintains reusable components for other repositories: Rulesync skills and rules, independent references and templates. Documentation and checks support this source library. This repository is not an application, worklog, installer or controller of consumer repositories.
 
 ## Canonical structure
 
 | Path | Responsibility |
 | --- | --- |
-| `src/skills/` | Task workflows with `SKILL.md` entrypoints |
-| `src/rules/` | Task-scoped instructions |
+| `.rulesync/<type>/` | Repository-local Rulesync sources; never exported |
+| `rulesync.jsonc` | Local generation targets and features |
+| `AGENTS.md` | Tracked root rule projection for remote agent discovery |
+| `src/rulesync/skills/` | Reusable Agent Skills packages |
+| `src/rulesync/rules/` | Reusable Rulesync rules |
 | `src/references/` | Reusable knowledge and technical contracts |
-| `src/agents/` | Agent role definitions |
-| `src/modules/` | Reusable implementation code |
 | `src/templates/` | Document templates |
-| `src/README.md` and category `README.md` files | Brief introductions and necessary direct links |
+| `src/README.md`, `src/rulesync/README.md` | Source discovery; native feature directories contain assets only |
 | `docs/` | Repository policies, development and agent maintenance guidance |
 | `scripts/`, `tests/scripts/` | Verification utilities and tests |
 | `.github/workflows/` | Repository CI |
@@ -28,8 +29,8 @@ description: "Define the catalog's purpose, source directory ownership, and repo
 ## Content boundaries
 
 - Keep assets reusable and independent of any single consumer's private work.
-- Do not commit credentials, personal data, private workspace exports, generated vendor projections or transient records.
-- Publish implementation modules only with real source and documented requirements. An empty category may keep a README but must not claim ready-to-use modules.
+- Do not commit credentials, personal data, private workspace exports, generated vendor projections other than `AGENTS.md` or transient records.
+- Add native feature directories only when real assets exist; use Rulesync's names and file formats. Do not publish repository-local instructions or non-native feature placeholders as Rulesync inputs.
 - Apply [asset policy](assets.md) for source entries, [documentation policy](documentation.md) for docs and [language policy](language.md) for English.
 - Maintain affected direct links and tests whenever the source structure changes.
 
