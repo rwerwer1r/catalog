@@ -22,7 +22,7 @@ Use Rulesync 43.20.0 (Node.js 22.22.0 or newer supported version). From the cata
 npx --yes rulesync@43.20.0 generate
 ```
 
-The configured targets are `agentsmd`, `agentsskills`, `codexcli`, `antigravity-cli` (agy) and `copilot`. Only local `.rulesync/` inputs are generated; the reusable source is not implicitly installed. The root `AGENTS.md` is tracked for remote readers; all other generated outputs and curated installations are ignored. Edit the local source rule, regenerate, and commit the matching root projection. Do not enable destructive cleanup by default.
+The configured targets are `agentsmd`, `agentsskills`, `codexcli`, `antigravity-cli` (agy) and `copilot`. Only local `.rulesync/` inputs are generated; the reusable source is not implicitly installed. Track only standard generated assets: `AGENTS.md` and complete Agent Skills packages under `.agents/skills/`. Ignore provider-specific outputs and curated installations. Edit the canonical local sources, regenerate, and commit the matching standard projections. Do not enable destructive cleanup by default.
 
 ### Consumer installation
 

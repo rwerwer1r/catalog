@@ -21,7 +21,7 @@ When the target is unknown, use the nearest directory and entrypoint metadata. W
 
 ## Rulesync
 
-Edit `.rulesync/` for this repository's agent configuration; `src/rulesync/` is the reusable export, not an input to local generation. Keep the root `AGENTS.md` projection in Git and other generated outputs untracked. See [consumption and generation](docs/development/consumption.md).
+Edit `.rulesync/` for this repository's agent configuration; `src/rulesync/` is the reusable export, not an input to local generation. Track only the standard generated projections (`AGENTS.md` and `.agents/skills/`); ignore provider-specific outputs. See [consumption and generation](docs/development/consumption.md).
 
 ## Verify
 

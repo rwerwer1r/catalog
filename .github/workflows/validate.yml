@@ -24,14 +24,15 @@ jobs:
         shell: bash
         run: |
           npx --yes rulesync@43.20.0 generate
-          git diff --exit-code -- AGENTS.md
+          git diff --exit-code -- AGENTS.md .agents/skills/
           test -z "$(git status --porcelain)"
+          test -z "$(git ls-files -- .agents/ ':!.agents/skills/' .codex/ .github/copilot-instructions.md .github/instructions/ .github/skills/ .github/agents/ .github/prompts/)"
           test ! -e .agents/skills/general-purpose-loop/SKILL.md
           test ! -e .github/skills/general-purpose-loop/SKILL.md
           test ! -e .agents/rules/repository-workflow.md
           consumer="$(mktemp -d)"
           trap 'rm -rf "$consumer"' EXIT
-          cp rulesync.jsonc "$consumer/"
+          cp rulesync.jsonc .gitignore "$consumer/"
           mkdir -p "$consumer/.rulesync"
           cp -R src/rulesync/rules src/rulesync/skills "$consumer/.rulesync/"
           printf '%s\n' '---' 'root: true' 'targets: ["*"]' 'description: "Consumer root"' 'globs: ["**/*"]' '---' '' '# Consumer root' > "$consumer/.rulesync/rules/overview.md"
@@ -52,4 +53,9 @@ jobs:
                 diff -r "$skill/references" ".github/skills/$name/references"
               fi
             done
+            git init -q
+            git add --all
+            git ls-files --error-unmatch -- AGENTS.md >/dev/null
+            diff <(find .agents/skills -type f | LC_ALL=C sort) <(git ls-files -- .agents/skills/)
+            test -z "$(git ls-files -- .agents/ ':!.agents/skills/' .codex/ .github/)"
           )

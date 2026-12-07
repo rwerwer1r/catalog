@@ -18,7 +18,7 @@ The PR template's validation commands must match the executable CI checks; a uni
 
 ## Rulesync generation
 
-Run `npx --yes rulesync@43.20.0 generate` from the repository root with Node.js 22.22.0 or newer supported version, then `git diff --exit-code -- AGENTS.md`. The CI smoke test also stages the reusable native assets in a temporary consumer project and checks generation and supporting files. These checks do not install into real consumer repositories.
+Run `npx --yes rulesync@43.20.0 generate` from the repository root with Node.js 22.22.0 or newer supported version, then check `git diff --exit-code -- AGENTS.md .agents/skills/` and `git status --porcelain` for projection drift. The CI smoke test also stages the reusable native assets in a temporary consumer project and checks generation, supporting files, and that only standard generated assets are eligible for Git tracking. These checks do not install into real consumer repositories.
 
 ## Manual and behavioral review
 

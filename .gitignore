@@ -6,15 +6,16 @@ __pycache__/
 !.env.example
 .DS_Store
 
-# Rulesync local configuration, installed sources and generated projections
+# Rulesync local configuration and installed sources
 /rulesync.local.jsonc
 /.rulesync/**/.curated/
-/.agents/
+# Ignore provider-specific projections; track the portable standards.
+/.agents/*
+!/.agents/skills/
 /.codex/
 /.github/copilot-instructions.md
 /.github/instructions/
 /.github/skills/
 /.github/agents/
 /.github/prompts/
-# Keep AGENTS.md tracked for remote agent discovery.
 !/AGENTS.md
