@@ -1,3 +1,0 @@
-# Modules
-
-Reusable implementation packages belong here when they have source, dependencies and tests.

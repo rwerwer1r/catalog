@@ -3,7 +3,7 @@ import tempfile
 import unittest
 from pathlib import Path
 
-from scripts.validate_catalog import KINDS, validate
+from scripts.validate_catalog import KINDS, RULESYNC_KINDS, validate
 
 
 class SkillRoutingTests(unittest.TestCase):
@@ -17,7 +17,18 @@ class SkillRoutingTests(unittest.TestCase):
             category = src / kind
             category.mkdir()
             (category / "README.md").write_text(f"# {kind}\n")
-        self.skill = src / "skills" / "example"
+        native = src / "rulesync"
+        native.mkdir()
+        (native / "README.md").write_text("# Rulesync exports\n")
+        for kind in RULESYNC_KINDS:
+            (native / kind).mkdir()
+        local = self.root / ".rulesync" / "rules"
+        local.mkdir(parents=True)
+        (local / "overview.md").write_text(
+            '---\nroot: true\ndescription: Local rule\n---\n\n# Local\n'
+        )
+        (self.root / "AGENTS.md").write_text("# Local\n")
+        self.skill = native / "skills" / "example"
         self.skill.mkdir()
         (self.skill / "references").mkdir()
         self.entry = self.skill / "SKILL.md"
@@ -79,7 +90,7 @@ class SkillRoutingTests(unittest.TestCase):
         self.assertTrue(any("no direct local procedure targets" in e for e in self.issues()))
 
     def test_sibling_skill_is_not_an_internal_procedure(self):
-        other = self.root / "src" / "skills" / "other"
+        other = self.root / "src" / "rulesync" / "skills" / "other"
         other.mkdir()
         (other / "SKILL.md").write_text(
             "---\nname: other\ndescription: Other workflow.\n---\n\n# Other\n"

@@ -14,7 +14,11 @@ python3 scripts/validate_docs.py
 python3 -m unittest discover -s tests/scripts -v
 ```
 
-The PR template's validation commands must match the executable CI checks; a unit test guards against drift. The source validator checks canonical asset paths, naming, entrypoint headings, required Skill frontmatter, direct Skill procedure links, local Markdown links, and absence of standalone indexes in source. Extra Markdown procedures at the Skill root are rejected. The documentation validator checks supported frontmatter syntax, single H1, local Markdown targets, directory README presence, and absence of standalone indexes. Unit tests guard direct on-demand routes and lightweight Skill entrypoints with **character-count proxies**, not measured tokens, latency, or behavioral compliance. [CI](../../.github/workflows/validate.yml) runs the same commands.
+The PR template's validation commands must match the executable CI checks; a unit test guards against drift. The source validator checks local and reusable Rulesync source boundaries, canonical asset paths, naming, entrypoint headings, required Skill frontmatter, direct Skill procedure links, local Markdown links, and absence of standalone indexes in source. Extra Markdown procedures at the Skill root are rejected. The documentation validator checks supported frontmatter syntax, single H1, local Markdown targets, directory README presence, and absence of standalone indexes. Unit tests guard direct on-demand routes and lightweight Skill entrypoints with **character-count proxies**, not measured tokens, latency, or behavioral compliance. [CI](../../.github/workflows/validate.yml) runs the same commands.
+
+## Rulesync generation
+
+Run `mise install` from the repository root, then `mise exec -- biome lint rulesync.jsonc` and `mise exec -- rulesync generate`. Check `git diff --exit-code -- AGENTS.md .agents/skills/` and `git status --porcelain` for projection drift. CI uses the same pinned tools in `mise.toml` and verifies their executables. CI rebuilds standard projections from clean inputs in a disposable checkout to detect stale, missing or changed generated files. The smoke test installs the reusable assets from the checked-out revision through native Rulesync Git transport into a temporary consumer, verifies the lockfile with `install --frozen`, and checks generation, supporting files, and Git tracking boundaries. No production consumer repository is modified.
 
 ## Manual and behavioral review
 

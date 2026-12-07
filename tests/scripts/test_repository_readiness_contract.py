@@ -7,7 +7,7 @@ from pathlib import Path
 
 
 ROOT = Path(__file__).resolve().parents[2]
-SKILL_DIR = ROOT / "src" / "skills" / "repository-readiness"
+SKILL_DIR = ROOT / "src" / "rulesync" / "skills" / "repository-readiness"
 ENTRY = SKILL_DIR / "SKILL.md"
 
 

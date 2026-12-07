@@ -17,3 +17,85 @@ jobs:
       - run: python3 scripts/validate_catalog.py
       - run: python3 scripts/validate_docs.py
       - run: python3 -m unittest discover -s tests/scripts -v
+      - uses: jdx/mise-action@v5
+        with:
+          version: '2026.12.5'
+      - name: Verify managed tools
+        run: |
+          mise exec -- rulesync --version
+          mise exec -- biome --version
+          mise exec -- bun --version
+          mise exec -- biome lint rulesync.jsonc
+      - name: Rulesync generation and export installation smoke test
+        shell: bash
+        run: |
+          rulesync_bin="$(mise which rulesync)"
+          # Rebuild standard projections in this disposable checkout so stale files
+          # cannot pass merely because the normal generation uses delete: false.
+          rm -f -- AGENTS.md
+          rm -rf -- .agents/skills
+          "$rulesync_bin" generate
+          git diff --exit-code -- AGENTS.md .agents/skills/
+          test -z "$(git status --porcelain)"
+          test -z "$(git ls-files -- .agents/ ':!.agents/skills/' .codex/ .github/copilot-instructions.md .github/instructions/ .github/skills/ .github/agents/ .github/prompts/)"
+          test ! -e .agents/skills/general-purpose-loop/SKILL.md
+          test ! -e .github/skills/general-purpose-loop/SKILL.md
+          test ! -e .agents/rules/repository-workflow.md
+          consumer="$(mktemp -d)"
+          trap 'rm -rf "$consumer"' EXIT
+          catalog="$PWD"
+          cp rulesync.jsonc .gitignore "$consumer/"
+          mkdir -p "$consumer/.rulesync/rules"
+          # The Git transport resolves a named branch/tag before locking its SHA.
+          # Create a checkout-local tag; do not publish it to the repository.
+          source_ref="rulesync-ci-${GITHUB_RUN_ID}-${GITHUB_RUN_ATTEMPT}"
+          git tag "$source_ref" HEAD
+          python3 - "$consumer/rulesync.jsonc" "$catalog" "$source_ref" <<'PY'
+          import json
+          import sys
+          from pathlib import Path
+
+          config = Path(sys.argv[1])
+          data = json.loads(config.read_text())
+          data["sources"] = [{
+              "source": Path(sys.argv[2]).as_uri(),
+              "transport": "git",
+              "ref": sys.argv[3],
+              "path": "src/rulesync/skills",
+              "skills": ["*"],
+              "rulesPath": "src/rulesync/rules",
+              "rules": ["repository-workflow"],
+          }]
+          config.write_text(json.dumps(data, indent=2) + "\n")
+          PY
+          printf '%s\n' '---' 'root: true' 'targets: ["*"]' 'description: "Consumer root"' 'globs: ["**/*"]' '---' '' '# Consumer root' > "$consumer/.rulesync/rules/overview.md"
+          (
+            cd "$consumer"
+            "$rulesync_bin" install
+            test -s rulesync.lock
+            grep -Fq "$(git -C "$catalog" rev-parse HEAD)" rulesync.lock
+            "$rulesync_bin" install --frozen
+            test -f .rulesync/rules/.curated/repository-workflow.md
+            "$rulesync_bin" generate
+            test -f AGENTS.md
+            grep -q 'Consumer root' AGENTS.md
+            grep -q 'Repository workflow' AGENTS.md
+            test -f .github/copilot-instructions.md
+            test -f .agents/rules/repository-workflow.md
+            for skill in "$catalog"/src/rulesync/skills/*; do
+              name="$(basename "$skill")"
+              test -f ".rulesync/skills/.curated/$name/SKILL.md"
+              test -f ".agents/skills/$name/SKILL.md"
+              test -f ".github/skills/$name/SKILL.md"
+              if test -d "$skill/references"; then
+                diff -r "$skill/references" ".agents/skills/$name/references"
+                diff -r "$skill/references" ".github/skills/$name/references"
+              fi
+            done
+            git init -q
+            git add --all
+            git ls-files --error-unmatch -- AGENTS.md >/dev/null
+            diff <(find .agents/skills -type f | LC_ALL=C sort) <(git ls-files -- .agents/skills/)
+            git ls-files --error-unmatch -- rulesync.lock >/dev/null
+            test -z "$(git ls-files -- .agents/ ':!.agents/skills/' .codex/ .github/ .rulesync/skills/.curated/ .rulesync/rules/.curated/)"
+          )

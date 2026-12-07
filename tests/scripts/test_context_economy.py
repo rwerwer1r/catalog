@@ -7,7 +7,7 @@ import unittest
 from pathlib import Path
 
 
-SKILLS = Path(__file__).resolve().parents[2] / "src" / "skills"
+SKILLS = Path(__file__).resolve().parents[2] / "src" / "rulesync" / "skills"
 ROUTES = {
     "agent-asset-authoring": ("author.md", "review.md"),
     "documentation-authoring": ("entrypoints.md", "indexes.md", "write.md", "maintain.md"),
@@ -71,7 +71,7 @@ class ContextEconomyTests(unittest.TestCase):
                 self.assertRegex(match.group(1), r"^Use (when|before)\b")
 
     def test_known_target_direct_entrypoint_and_discovery(self):
-        root = SKILLS.parents[1]
+        root = SKILLS.parents[2]
         rules = (root / "AGENTS.md").read_text(encoding="utf-8")
         context = (root / "docs" / "agents" / "context-loading.md").read_text(encoding="utf-8")
         self.assertIn("target path is already known", rules)

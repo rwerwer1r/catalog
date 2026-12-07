@@ -10,10 +10,12 @@ The catalog is a versioned collection of reusable source assets intended for sel
 
 ## Ownership map
 
-- `src/` owns canonical Skills, rules, references, agent roles, modules and templates.
+- `.rulesync/` owns repository-local Rulesync inputs; `rulesync.jsonc` configures generation. Only standard projections (`AGENTS.md` and `.agents/skills/`) are tracked; provider-specific projections are ignored.
+- `src/rulesync/` owns canonical reusable Rulesync assets. Other `src/` directories hold independent references and templates. Local generation must not implicitly consume exports.
 - The actual source directory and entrypoint metadata support discovery; directory paths identify assets. No separate inventory is maintained.
 - `docs/` owns maintenance policies, development procedures, documentation conventions and agent harness guidance.
-- `scripts/` and `tests/scripts/` validate structural contracts using standard-library Python.
+- `mise.toml` pins Rulesync, Biome and Bun for local work and CI.
+- `scripts/` and `tests/scripts/` validate structural contracts using standard-library Python; Rulesync supplies native projection generation.
 - `.github/workflows/` runs repository checks; CI does not exercise all downstream agent behavior.
 
 ## Design for growth

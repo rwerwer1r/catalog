@@ -5,3 +5,23 @@ __pycache__/
 .env.*
 !.env.example
 .DS_Store
+
+# Local mise overrides
+/mise.local.toml
+/mise.local.lock
+/mise.*.local.toml
+/mise.*.local.lock
+
+# Rulesync local configuration and installed sources
+/rulesync.local.jsonc
+/.rulesync/**/.curated/
+# Ignore provider-specific projections; track the portable standards.
+/.agents/*
+!/.agents/skills/
+/.codex/
+/.github/copilot-instructions.md
+/.github/instructions/
+/.github/skills/
+/.github/agents/
+/.github/prompts/
+!/AGENTS.md
