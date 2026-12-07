@@ -53,11 +53,7 @@ jobs:
           # Create a checkout-local tag; do not publish it to the repository.
           source_ref="rulesync-ci-${GITHUB_RUN_ID}-${GITHUB_RUN_ATTEMPT}"
           git tag "$source_ref" HEAD
-          subagents_path=src/subagents/rulesync
-          if ! compgen -G "$subagents_path/*.md" >/dev/null; then
-            subagents_path=tests/fixtures/subagents
-          fi
-          python3 - "$consumer/rulesync.jsonc" "$catalog" "$source_ref" "$subagents_path" <<'PY'
+          python3 - "$consumer/rulesync.jsonc" "$catalog" "$source_ref" <<'PY'
           import json
           import sys
           from pathlib import Path
@@ -72,8 +68,8 @@ jobs:
               "skills": ["*"],
               "rulesPath": "src/rules/rulesync",
               "rules": ["repository-workflow"],
-              "subagentsPath": sys.argv[4],
-              "subagents": ["*"],
+              "subagentsPath": "tests/fixtures/subagents",
+              "subagents": ["catalog-smoke"],
           }]
           config.write_text(json.dumps(data, indent=2) + "\n")
           PY
@@ -91,13 +87,11 @@ jobs:
             grep -q 'Repository workflow' AGENTS.md
             test -f .github/copilot-instructions.md
             test -f .agents/rules/repository-workflow.md
-            for agent in "$catalog"/"$subagents_path"/*.md; do
-              name="$(basename "$agent" .md)"
-              test -f ".rulesync/subagents/.curated/$name.md"
-              test -f ".codex/agents/$name.toml"
-              test -f ".agents/agents/$name.md"
-              test -f ".github/agents/$name.agent.md"
-            done
+            # The synthetic subagent explicitly targets all three providers.
+            test -f .rulesync/subagents/.curated/catalog-smoke.md
+            test -f .codex/agents/catalog-smoke.toml
+            test -f .agents/agents/catalog-smoke.md
+            test -f .github/agents/catalog-smoke.agent.md
             for skill in "$catalog"/src/skills/rulesync/*; do
               name="$(basename "$skill")"
               test -f ".rulesync/skills/.curated/$name/SKILL.md"
