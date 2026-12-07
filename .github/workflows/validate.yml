@@ -46,8 +46,11 @@ jobs:
           catalog="$PWD"
           cp rulesync.jsonc .gitignore "$consumer/"
           mkdir -p "$consumer/.rulesync/rules"
-          # Use native install from the immutable checkout via local Git transport.
-          python3 - "$consumer/rulesync.jsonc" "$catalog" "$(git rev-parse HEAD)" <<'PY'
+          # The Git transport resolves a named branch/tag before locking its SHA.
+          # Create a checkout-local tag; do not publish it to the repository.
+          source_ref="rulesync-ci-${GITHUB_RUN_ID}-${GITHUB_RUN_ATTEMPT}"
+          git tag "$source_ref" HEAD
+          python3 - "$consumer/rulesync.jsonc" "$catalog" "$source_ref" <<'PY'
           import json
           import sys
           from pathlib import Path
@@ -70,6 +73,7 @@ jobs:
             cd "$consumer"
             "$rulesync_bin" install
             test -s rulesync.lock
+            grep -Fq "$(git -C "$catalog" rev-parse HEAD)" rulesync.lock
             "$rulesync_bin" install --frozen
             test -f .rulesync/rules/.curated/repository-workflow.md
             "$rulesync_bin" generate
