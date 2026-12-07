@@ -6,6 +6,12 @@ __pycache__/
 !.env.example
 .DS_Store
 
+# Local mise overrides
+/mise.local.toml
+/mise.local.lock
+/mise.*.local.toml
+/mise.*.local.lock
+
 # Rulesync local configuration and installed sources
 /rulesync.local.jsonc
 /.rulesync/**/.curated/

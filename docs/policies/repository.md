@@ -14,6 +14,7 @@ description: "Define the catalog's purpose, source directory ownership, and repo
 | --- | --- |
 | `.rulesync/<type>/` | Repository-local Rulesync sources; never exported |
 | `rulesync.jsonc` | Local generation targets and features |
+| `mise.toml` | Shared development tool versions |
 | `AGENTS.md`, `.agents/skills/` | Tracked standard rule and Agent Skills projections |
 | `src/rulesync/skills/` | Reusable Agent Skills packages |
 | `src/rulesync/rules/` | Reusable Rulesync rules |

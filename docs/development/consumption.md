@@ -16,11 +16,14 @@ Rulesync-native exports use the [official Rulesync CLI](https://rulesync.dyoshik
 
 ### Local generation
 
-Use Rulesync 43.20.0 (Node.js 22.22.0 or newer supported version). From the catalog root:
+Install [mise](https://mise.jdx.dev/getting-started.html), then run from the catalog root:
 
 ```sh
-npx --yes rulesync@43.20.0 generate
+mise install
+mise exec -- rulesync generate
 ```
+
+`mise.toml` pins the standalone Rulesync binary, Biome and Bun. No separate Node.js or npm installation is required.
 
 The configured targets are `agentsmd`, `agentsskills`, `codexcli`, `antigravity-cli` (agy) and `copilot`. Only local `.rulesync/` inputs are generated; the reusable source is not implicitly installed. Track only standard generated assets: `AGENTS.md` and complete Agent Skills packages under `.agents/skills/`. Ignore provider-specific outputs and curated installations. Edit the canonical local sources, regenerate, and commit the matching standard projections. Do not enable destructive cleanup by default.
 
