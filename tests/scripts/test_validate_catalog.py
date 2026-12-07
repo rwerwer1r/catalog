@@ -14,20 +14,17 @@ class SourceLayoutTests(unittest.TestCase):
         (src / "README.md").write_text("# Source\n")
         for kind in KINDS:
             folder = src / kind
-            folder.mkdir()
+            (folder / "common").mkdir(parents=True)
             (folder / "README.md").write_text(f"# {kind}\n")
-        native = src / "rulesync"
-        native.mkdir()
-        (native / "README.md").write_text("# Rulesync exports\n")
         for kind in RULESYNC_KINDS:
-            (native / kind).mkdir()
+            (src / kind / "rulesync").mkdir(parents=True)
         local = self.root / ".rulesync" / "rules"
         local.mkdir(parents=True)
         (local / "overview.md").write_text(
             '---\nroot: true\ndescription: Local rule\n---\n\n# Local\n'
         )
         (self.root / "AGENTS.md").write_text("# Local\n")
-        self.rule = native / "rules/example.md"
+        self.rule = src / "rules/rulesync/example.md"
         self.rule.write_text("---\nroot: false\ndescription: Example rule\n---\n\n# Example\n")
 
     def tearDown(self):
@@ -37,7 +34,7 @@ class SourceLayoutTests(unittest.TestCase):
         self.assertEqual(validate(self.root), [])
 
     def test_standalone_source_indexes_are_rejected(self):
-        for path in ("src/INDEX.md", "src/index.md", "src/rulesync/rules/INDEX.md", "src/INDEX.tsv"):
+        for path in ("src/INDEX.md", "src/index.md", "src/rules/rulesync/INDEX.md", "src/INDEX.tsv"):
             with self.subTest(path=path):
                 file = self.root / path
                 file.write_text("# Index\n")
@@ -61,7 +58,7 @@ class SourceLayoutTests(unittest.TestCase):
         self.assertTrue(any("missing Markdown heading" in e for e in validate(self.root)))
 
     def test_missing_skill_entrypoint(self):
-        (self.root / "src/rulesync/skills/other").mkdir()
+        (self.root / "src/skills/rulesync/other").mkdir()
         self.assertTrue(any("missing or unsafe asset entrypoint" in e for e in validate(self.root)))
 
     def test_missing_local_projection_fails(self):
@@ -83,8 +80,35 @@ class SourceLayoutTests(unittest.TestCase):
         (self.rule.parent / "README.md").write_text("# Navigation\n")
         self.assertTrue(any("invalid asset filename" in e for e in validate(self.root)))
 
+    def test_subagent_sources_are_optional_assets_in_reserved_type(self):
+        folder = self.root / "src/subagents/rulesync"
+        (folder / ".gitkeep").touch()
+        self.assertEqual(validate(self.root), [])
+        entry = folder / "reviewer.md"
+        entry.write_text("---\nname: reviewer\ndescription: Review code.\n---\n\n# Reviewer\n")
+        self.assertEqual(validate(self.root), [])
+        entry.write_text(entry.read_text().replace("name: reviewer", "name: other"))
+        self.assertTrue(any("mismatched subagent name" in e for e in validate(self.root)))
+
+    def test_missing_subagent_metadata_fails(self):
+        entry = self.root / "src/subagents/rulesync/reviewer.md"
+        entry.write_text("# Reviewer\n")
+        self.assertTrue(any("missing Rulesync subagent frontmatter" in e for e in validate(self.root)))
+
+    def test_local_subagent_is_supported(self):
+        local = self.root / ".rulesync/subagents"
+        local.mkdir()
+        (local / "reviewer.md").write_text(
+            "---\nname: reviewer\ndescription: Review code.\n---\n\n# Reviewer\n"
+        )
+        self.assertEqual(validate(self.root), [])
+
+    def test_unknown_vendor_is_rejected(self):
+        (self.root / "src/skills/unknown").mkdir()
+        self.assertTrue(any("unexpected source entry" in e for e in validate(self.root)))
+
     def test_legacy_native_directory_is_rejected(self):
-        (self.root / "src/skills").mkdir()
+        (self.root / "src/rulesync").mkdir()
         self.assertTrue(any("unexpected source entry" in e for e in validate(self.root)))
 
 
