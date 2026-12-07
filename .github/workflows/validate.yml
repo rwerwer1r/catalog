@@ -41,9 +41,11 @@ jobs:
           test ! -e .agents/skills/general-purpose-loop/SKILL.md
           test ! -e .github/skills/general-purpose-loop/SKILL.md
           test ! -e .agents/rules/repository-workflow.md
-          test ! -e .agents/agents/catalog-smoke.md
-          test ! -e .codex/agents/catalog-smoke.toml
-          test ! -e .github/agents/catalog-smoke.agent.md
+          for name in tj-implementer tj-coordinator tj-reviewer tj-researcher tj-advisor; do
+            test ! -e ".agents/agents/$name.md"
+            test ! -e ".codex/agents/$name.toml"
+            test ! -e ".github/agents/$name.agent.md"
+          done
           consumer="$(mktemp -d)"
           trap 'rm -rf "$consumer"' EXIT
           catalog="$PWD"
@@ -68,8 +70,8 @@ jobs:
               "skills": ["*"],
               "rulesPath": "src/rules/rulesync",
               "rules": ["repository-workflow"],
-              "subagentsPath": "tests/fixtures/subagents",
-              "subagents": ["catalog-smoke"],
+              "subagentsPath": "src/subagents/rulesync",
+              "subagents": ["tj-implementer", "tj-coordinator", "tj-reviewer", "tj-researcher", "tj-advisor"],
           }]
           config.write_text(json.dumps(data, indent=2) + "\n")
           PY
@@ -87,11 +89,12 @@ jobs:
             grep -q 'Repository workflow' AGENTS.md
             test -f .github/copilot-instructions.md
             test -f .agents/rules/repository-workflow.md
-            # The synthetic subagent explicitly targets all three providers.
-            test -f .rulesync/subagents/.curated/catalog-smoke.md
-            test -f .codex/agents/catalog-smoke.toml
-            test -f .agents/agents/catalog-smoke.md
-            test -f .github/agents/catalog-smoke.agent.md
+            for name in tj-implementer tj-coordinator tj-reviewer tj-researcher tj-advisor; do
+              test -f ".rulesync/subagents/.curated/$name.md"
+              test -f ".codex/agents/$name.toml"
+              test -f ".agents/agents/$name.md"
+              test -f ".github/agents/$name.agent.md"
+            done
             for skill in "$catalog"/src/skills/rulesync/*; do
               name="$(basename "$skill")"
               test -f ".rulesync/skills/.curated/$name/SKILL.md"
