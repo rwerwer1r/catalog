@@ -22,7 +22,7 @@ Do not treat these labels as API guarantees. Avoid untracked status claims in pr
 ## Create and revise
 
 1. Identify the consumer problem; confirm the asset does not duplicate an existing entry.
-2. Choose a kind and unique ID using [architecture](architecture.md), [asset policy](../policies/assets.md) and [asset contract](../../src/references/asset-contract.md).
+2. Choose a kind and unique ID using [architecture](architecture.md), [asset policy](../policies/assets.md) and [asset contract](../../src/references/common/asset-contract.md).
 3. Implement canonical source under `src/`, declare prerequisites and constraints; repair affected direct links.
 4. Run [validation](validation.md) and execute representative scenarios for behavior-affecting changes.
 5. Describe compatibility, migration impact and test evidence in the pull request.

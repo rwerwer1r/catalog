@@ -5,7 +5,7 @@ description: "Workflow for contributing reusable assets and documentation to the
 # Contributing assets
 
 1. Identify the reusable problem and intended consumers. Inspect the relevant source directory and asset entrypoints for duplicates and read the [repository policy](../policies/repository.md).
-2. Choose the appropriate `src/` kind and apply the [asset policy](../policies/assets.md) and [asset contract](../../src/references/asset-contract.md).
+2. Choose the appropriate `src/` kind and apply the [asset policy](../policies/assets.md) and [asset contract](../../src/references/common/asset-contract.md).
 3. Write a canonical entrypoint describing triggers, prerequisites, expected output, dependencies and limits where relevant.
 4. Update affected entrypoints and documentation following [documentation conventions](../documentation/README.md).
 5. Run [validation](validation.md). For behavior changes, execute [agent scenarios](../agents/scenarios.md) or record unverified cases using [verification](../agents/verification.md).

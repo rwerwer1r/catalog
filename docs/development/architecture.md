@@ -11,7 +11,7 @@ The catalog is a versioned collection of reusable source assets intended for sel
 ## Ownership map
 
 - `.rulesync/` owns repository-local Rulesync inputs; `rulesync.jsonc` configures generation. Only standard projections (`AGENTS.md` and `.agents/skills/`) are tracked; provider-specific projections are ignored.
-- `src/rulesync/` owns canonical reusable Rulesync assets. Other `src/` directories hold independent references and templates. Local generation must not implicitly consume exports.
+- `src/<type>/<vendor>/` owns canonical reusable assets. The `rulesync` format is supported for skills, rules and subagents; `common` holds independent references and templates. Local generation must not implicitly consume exports.
 - The actual source directory and entrypoint metadata support discovery; directory paths identify assets. No separate inventory is maintained.
 - `docs/` owns maintenance policies, development procedures, documentation conventions and agent harness guidance.
 - `mise.toml` pins Rulesync, Biome, Bun and Lefthook and defines the development tasks. `lefthook.yml` owns staged-file auto-fixes.

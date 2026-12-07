@@ -6,7 +6,7 @@ description: "Select, pin, integrate, and upgrade catalog assets in authorized c
 
 ## Selection
 
-When the asset path is unknown, inspect the relevant `src/rulesync/<type>/` or other `src/` directory and entrypoint metadata. Read the selected entrypoint and its required prerequisites directly. Choose the **smallest asset set** that solves the consumer task; do not fetch or install the entire catalog by default.
+When the asset path is unknown, inspect the relevant `src/<type>/<vendor>/` directory and entrypoint metadata. Read the selected entrypoint and its required prerequisites directly. Choose the **smallest asset set** that solves the consumer task; do not fetch or install the entire catalog by default.
 
 ## Ownership and installation
 
@@ -35,16 +35,16 @@ In the authorized consumer's `rulesync.jsonc`, declare selected assets (replace 
 {
   "sources": [
     {
-      "source": "rwerwer1r/catalog@REVISION:src/rulesync/skills",
+      "source": "rwerwer1r/catalog@REVISION:src/skills/rulesync",
       "skills": ["general-purpose-loop", "self-review", "self-debate"],
-      "rulesPath": "src/rulesync/rules",
+      "rulesPath": "src/rules/rulesync",
       "rules": ["repository-workflow"]
     }
   ]
 }
 ```
 
-Keep the consumer's own root rule in `.rulesync/rules/`; the exported rule is non-root. Run `rulesync install` and `rulesync generate` in the consumer with its own targets and review the lockfile and generated outputs. Include companion Skills when required by a selected workflow; check the relative links and runtime discovery. The example illustrates documented Rulesync interfaces, not evidence of a completed installation in another repository. Independent references and templates require explicit selection outside Rulesync.
+Keep the consumer's own root rule in `.rulesync/rules/`; the exported rule is non-root. Run `rulesync install` and `rulesync generate` in the consumer with its own targets and review the lockfile and generated outputs. Include companion Skills when required by a selected workflow; check the relative links and runtime discovery. The example illustrates documented Rulesync interfaces, not evidence of a completed installation in another repository. For published subagents, add `"subagentsPath": "src/subagents/rulesync"` and a nonempty `subagents` selection to the same source entry. Do not request subagents until real assets are published. Codex CLI, Antigravity CLI and Copilot generate their native subagent formats; standard targets remain rules or skills only. Independent references and templates require explicit selection outside Rulesync.
 
 ## Reproducibility
 
@@ -65,7 +65,7 @@ Review triggers, input/output contracts, changed rules, runtime assumptions, fil
 
 ## Source path migration
 
-Existing consumers must change `src/skills/<name>/` to `src/rulesync/skills/<name>/` and `src/rules/<name>.md` to `src/rulesync/rules/<name>.md`, or retain the previous reviewed pin. Empty agent and module placeholders are removed. Rulesync uses `subagents` rather than `agents` when actual reusable subagents are published.
+For the type/vendor layout, migrate `src/rulesync/skills/` to `src/skills/rulesync/`, `src/rulesync/rules/` to `src/rules/rulesync/`, and vendor-neutral references/templates into their `common/` directories. Older `src/skills/` and `src/rules/` paths likewise require migration. Update consumer source selectors, direct links and pins, or retain the previous reviewed revision. `subagents` is the native feature name; the empty reserved directory is not a published role.
 
 ## Navigation and Skill reference path migration
 
@@ -77,8 +77,8 @@ Removed index paths have no implicit redirects. Update consumer links and packag
 
 | Former source | Replacement |
 | --- | --- |
-| `src/rules/change-review.md` | [Software review](../../src/rulesync/skills/software-review/SKILL.md) |
-| `src/rules/technical-writing.md` | [Documentation authoring](../../src/rulesync/skills/documentation-authoring/SKILL.md) |
+| `src/rules/change-review.md` | [Software review](../../src/skills/rulesync/software-review/SKILL.md) |
+| `src/rules/technical-writing.md` | [Documentation authoring](../../src/skills/rulesync/documentation-authoring/SKILL.md) |
 | `src/agents/change-reviewer.md` | Software review, with an explicitly assigned role when delegation or independent review is required |
 
 The repository workflow Rule retains shared authority, scope, and safety constraints. Task procedures belong to the applicable Skill. These replacements change asset kinds; update consumer discovery or bindings rather than treating them as drop-in files. Preserve required local Rules and role permissions. For delegated review, assign the repository, candidate revision, intended behavior, and read-only review scope; review alone grants no edit, merge, or deployment authority. A Skill does not spawn an independent reviewer.
