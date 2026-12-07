@@ -14,7 +14,7 @@ The catalog is a versioned collection of reusable source assets intended for sel
 - `src/rulesync/` owns canonical reusable Rulesync assets. Other `src/` directories hold independent references and templates. Local generation must not implicitly consume exports.
 - The actual source directory and entrypoint metadata support discovery; directory paths identify assets. No separate inventory is maintained.
 - `docs/` owns maintenance policies, development procedures, documentation conventions and agent harness guidance.
-- `mise.toml` pins Rulesync, Biome and Bun for local work and CI.
+- `mise.toml` pins Rulesync, Biome, Bun and Lefthook and defines the development tasks. `lefthook.yml` owns staged-file auto-fixes.
 - `scripts/` and `tests/scripts/` validate structural contracts using standard-library Python; Rulesync supplies native projection generation.
 - `.github/workflows/` runs repository checks; CI does not exercise all downstream agent behavior.
 

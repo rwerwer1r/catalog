@@ -15,7 +15,7 @@ Check only commands actually run; provide a CI link or failure details in the PR
 - [ ] `python3 scripts/validate_catalog.py`
 - [ ] `python3 scripts/validate_docs.py`
 - [ ] `python3 -m unittest discover -s tests/scripts -v`
-- [ ] Mise-managed tool checks (Rulesync, Biome, Bun) and `mise exec -- biome lint rulesync.jsonc`
+- [ ] Mise-managed tool checks, development tasks and native Lefthook auto-fix smoke test
 - [ ] Rulesync generation and export smoke test (see [validation](../docs/development/validation.md))
 - [ ] For agent behavior changes, include an [agent verification record](../docs/agents/verification.md) with scenario outcomes or explicitly mark them `not run`
 

@@ -1,0 +1,8 @@
+lefthook: mise exec -- lefthook
+
+pre-commit:
+  jobs:
+    - name: biome
+      glob: "*.{json,jsonc}"
+      run: mise exec -- biome check --write --use-editorconfig=true {staged_files}
+      stage_fixed: true

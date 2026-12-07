@@ -2,3 +2,21 @@
 "github:dyoshikawa/rulesync" = "43.20.0"
 biome = "2.6.9"
 bun = "1.4.5"
+lefthook = "2.3.1"
+
+[tasks.setup]
+description = "Generate agent assets and install Git hooks"
+depends = ["sync"]
+run = "lefthook install"
+
+[tasks.update]
+description = "Upgrade project tool versions"
+run = "mise upgrade --bump --no-global"
+
+[tasks.sync]
+description = "Generate agent assets"
+run = "rulesync generate"
+
+[tasks.format]
+description = "Apply safe formatting and lint fixes"
+run = "biome check --write --use-editorconfig=true rulesync.jsonc"
