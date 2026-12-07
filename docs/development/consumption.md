@@ -36,7 +36,7 @@ In the authorized consumer's `rulesync.jsonc`, declare selected assets (replace 
   "sources": [
     {
       "source": "rwerwer1r/catalog@REVISION:src/skills/rulesync",
-      "skills": ["general-purpose-loop", "self-review", "self-debate"],
+      "skills": ["general-purpose-loop", "review", "debate"],
       "rulesPath": "src/rules/rulesync",
       "rules": ["repository-workflow"]
     }
@@ -66,6 +66,10 @@ Review triggers, input/output contracts, changed rules, runtime assumptions, fil
 ## Source path migration
 
 For the type/vendor layout, migrate `src/rulesync/skills/` to `src/skills/rulesync/`, `src/rulesync/rules/` to `src/rules/rulesync/`, and vendor-neutral references/templates into their `common/` directories. Older `src/skills/` and `src/rules/` paths likewise require migration. Update consumer source selectors, direct links and pins, or retain the previous reviewed revision. `subagents` is the native feature name; the empty reserved directory is not a published role.
+
+## Review and debate migration
+
+`self-review` and `self-debate` are replaced by `review` and `debate`. Select the new Skill names in Rulesync sources and replace direct entrypoint links. The two-role procedures now live entirely in their respective SKILL.md files; old stage references are retired. Reinstall and regenerate at a reviewed revision; inspect the lockfile and remove obsolete generated copies after confirming the replacements. Retain the previous pin if a consumer still requires the old names.
 
 ## Navigation and Skill reference path migration
 

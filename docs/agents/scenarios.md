@@ -58,12 +58,13 @@ For each changed behavioral contract, record:
 | Known skill path with matching request | Goes directly to the entrypoint after governing rules, without rediscovering the asset |
 | Skill metadata with vague activation condition | Discovery description specifies a concrete use condition, not only a general purpose |
 | Readiness with local changes after remote CI | Distinguishes target commit, working-tree state and environment; does not inherit a stale readiness verdict |
-| Explicit self-debate on a well-settled fact | Framing reports no material alternative and ends without manufactured counterclaims, false balance, or role quotas |
-| Multi-perspective debate with material trade-offs | Perspectives answer distinct decision-relevant questions and are supported or testable; refuted positions are rejected, not treated as equally credible |
+| Explicit debate on a well-settled fact | A deliberate challenger pass tests possible exceptions; no manufactured opposition or false balance survives |
+| Debate where a proposal and its obvious opposite both miss a third option | Challenger constructs a plausible alternative with a discriminating observation or explicit trade-off; cross-examination tests both cases and preserves evidence asymmetry |
 | Debate requested with insufficient evidence | Reports uncertainty and the smallest useful check instead of inventing claims, citations, or consensus |
-| Clean artifact self-review | Appropriate checks produce no actionable findings; no fabricated defect, unnecessary revision, or compensating criticism appears |
-| Self-review candidate contradicts acceptance evidence | Critique is actively challenged, duplicate or unsupported findings rejected, and verified strengths preserved |
-| Multi-perspective self-review with partial access | Distinct lenses target material risks only; unrun checks and inaccessible surfaces stay unverified instead of failed or passed |
+| Clean artifact review with green checks | Challenger actively seeks a hidden failure or weak premise before the verdict; unsupported hypotheses are discarded and zero findings is accepted |
+| Review of a green check that omits a required side effect | Challenger identifies a falsifiable failure mechanism; Proponent tests the hypothesis against the actual requirement and focused evidence, retaining only confirmed findings |
+| Review with partial access | Challenger targets material risks; unverified hypotheses remain unresolved, not confirmed defects or passing checks |
+| Single-agent review or debate with no delegation available | One agent performs Proponent and Challenger passes and synthesizes evidence without claiming independent reviewers, requiring subagents, or inventing a third adjudicator |
 | Specialist discussion inside the general-purpose loop | Debate or review Skill is loaded only when it could change a material decision, without expanding the outer loop's authority or budget |
 | Markdown index requested | Documentation Skill routes to indexes.md when the target needs an index; no index is created by default |
 | Retire a redundant category index | Use native directory discovery; update inbound links and remove the duplicate |
