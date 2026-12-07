@@ -6,20 +6,15 @@
     ],
     "copilot": [
       "rules",
-      "skills",
-      "subagents",
-      "commands"
+      "skills"
     ],
     "antigravity-cli": [
       "rules",
-      "skills",
-      "subagents",
-      "commands"
+      "skills"
     ],
     "codexcli": [
       "rules",
-      "skills",
-      "subagents"
+      "skills"
     ],
     "agentsskills": [
       "skills"

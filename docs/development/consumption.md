@@ -33,10 +33,7 @@ In the authorized consumer's `rulesync.jsonc`, declare selected assets (replace 
   "sources": [
     {
       "source": "rwerwer1r/catalog@REVISION:src/rulesync/skills",
-      "skills": ["general-purpose-loop", "self-review", "self-debate"]
-    },
-    {
-      "source": "rwerwer1r/catalog@REVISION",
+      "skills": ["general-purpose-loop", "self-review", "self-debate"],
       "rulesPath": "src/rulesync/rules",
       "rules": ["repository-workflow"]
     }
