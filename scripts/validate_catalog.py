@@ -198,7 +198,11 @@ def validate(root: Path) -> list[str]:
                             errors.append(f"{child.relative_to(root)}: symlinks are not allowed")
                         if child.name.casefold() in {"index.md", "index.tsv"}:
                             errors.append(f"{child.relative_to(root)}: remove standalone index; use direct discovery")
-                    read_markdown(item / "SKILL.md")
+                    entry = item / "SKILL.md"
+                    if not entry.is_file() or entry.is_symlink():
+                        errors.append(f"{entry.relative_to(root)}: missing or unsafe asset entrypoint")
+                        continue
+                    read_markdown(entry)
                     errors.extend(_skill_errors(item, root))
         if internal and not (folder / "rules/overview.md").is_file():
             errors.append(".rulesync/rules/overview.md: missing local root rule")
