@@ -42,6 +42,7 @@ class PerspectiveContracts(unittest.TestCase):
 
     def test_review_searches_before_concluding(self):
         review = self.entries["review"]
+        self.assertIn("Start from the target, not the provisional verdict", review)
         self.assertIn("Before any final verdict", review)
         self.assertIn("actively seek counter-hypotheses even if checks pass", review)
         self.assertIn("green check could hide failure", review)
@@ -54,6 +55,7 @@ class PerspectiveContracts(unittest.TestCase):
         debate = self.entries["debate"]
         self.assertIn("strongest alternative on its own terms", debate)
         self.assertIn("actively seek counter-hypotheses", debate.lower())
+        self.assertIn("invert a shared premise", debate)
         self.assertIn("surprising third option", debate)
         self.assertIn("discriminating observation", debate)
         self.assertIn("Each role steelmans", debate)
@@ -68,6 +70,7 @@ class PerspectiveContracts(unittest.TestCase):
                 self.assertIn("Stop without credible decision-changing gain", entry)
                 self.assertIn("unresolved", entry)
                 self.assertIn("grants no", entry)
+                self.assertIn("never invent evidence or results", entry)
 
     def test_optional_integration_into_outer_loop(self):
         loop = (SKILLS / "general-purpose-loop" / "references" / "cycle.md").read_text(encoding="utf-8")
