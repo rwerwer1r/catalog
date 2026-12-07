@@ -7,7 +7,7 @@ from pathlib import Path
 
 
 ROOT = Path(__file__).resolve().parents[2]
-SKILL = ROOT / "src" / "skills" / "documentation-authoring"
+SKILL = ROOT / "src" / "rulesync" / "skills" / "documentation-authoring"
 
 
 class DocumentationNavigationContractTests(unittest.TestCase):
@@ -26,12 +26,12 @@ class DocumentationNavigationContractTests(unittest.TestCase):
             ROOT / "docs" / "documentation" / "entrypoints.md"
         ).read_text(encoding="utf-8")
         self.assertIn(
-            "(../../src/skills/documentation-authoring/references/entrypoints.md)", handbook
+            "(../../src/rulesync/skills/documentation-authoring/references/entrypoints.md)", handbook
         )
         self.assertNotIn("INDEX.md", handbook)
 
     def test_asset_skill_delegates_document_navigation(self):
-        asset = ROOT / "src" / "skills" / "agent-asset-authoring"
+        asset = ROOT / "src" / "rulesync" / "skills" / "agent-asset-authoring"
         for file in ("author.md", "review.md"):
             with self.subTest(file=file):
                 text = (asset / "references" / file).read_text(encoding="utf-8")

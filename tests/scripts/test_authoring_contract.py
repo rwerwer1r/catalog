@@ -4,7 +4,7 @@ from pathlib import Path
 
 
 ROOT = Path(__file__).resolve().parents[2]
-SKILLS = ROOT / "src" / "skills"
+SKILLS = ROOT / "src" / "rulesync" / "skills"
 
 
 class AuthoringContractTests(unittest.TestCase):

@@ -17,3 +17,34 @@ jobs:
       - run: python3 scripts/validate_catalog.py
       - run: python3 scripts/validate_docs.py
       - run: python3 -m unittest discover -s tests/scripts -v
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22.22.0'
+      - name: Rulesync generation and export smoke test
+        shell: bash
+        run: |
+          npx --yes rulesync@43.20.0 generate
+          git diff --exit-code -- AGENTS.md
+          test -z "$(git status --porcelain)"
+          consumer="$(mktemp -d)"
+          trap 'rm -rf "$consumer"' EXIT
+          cp rulesync.jsonc "$consumer/"
+          mkdir -p "$consumer/.rulesync"
+          cp -R src/rulesync/rules src/rulesync/skills "$consumer/.rulesync/"
+          printf '%s\n' '---' 'root: true' 'targets: ["*"]' 'description: "Consumer root"' 'globs: ["**/*"]' '---' '' '# Consumer root' > "$consumer/.rulesync/rules/overview.md"
+          (
+            cd "$consumer"
+            npx --yes rulesync@43.20.0 generate
+            test -f AGENTS.md
+            grep -q 'Consumer root' AGENTS.md
+            grep -q 'Repository workflow' AGENTS.md
+            test -f .github/copilot-instructions.md
+            test -f .agents/rules/repository-workflow.md
+            for skill in .rulesync/skills/*; do
+              name="$(basename "$skill")"
+              test -f ".agents/skills/$name/SKILL.md"
+              if test -d "$skill/references"; then
+                diff -r "$skill/references" ".agents/skills/$name/references"
+              fi
+            done
+          )
