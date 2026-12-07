@@ -11,14 +11,15 @@ class PerspectiveContracts(unittest.TestCase):
     def setUpClass(cls):
         cls.entries = {
             name: (SKILLS / name / "SKILL.md").read_text(encoding="utf-8")
-            for name in ("review", "debate")
+            for name in ("tj-review", "tj-debate")
         }
 
     def test_single_workflow_packaging(self):
         for name in self.entries:
             with self.subTest(skill=name):
                 self.assertFalse((SKILLS / name / "references").exists())
-                self.assertFalse((SKILLS / f"self-{name}").exists())
+                self.assertFalse((SKILLS / name.removeprefix("tj-")).exists())
+                self.assertFalse((SKILLS / f"self-{name.removeprefix('tj-')}").exists())
 
     def test_ordered_two_role_protocol(self):
         for name, entry in self.entries.items():
@@ -34,14 +35,14 @@ class PerspectiveContracts(unittest.TestCase):
                 self.assertIn("disprov", entry)
                 self.assertIn("unresolved", entry)
                 self.assertIn("authorized check", entry)
-        self.assertIn("counter-hypotheses", self.entries["review"])
-        self.assertIn("Zero findings", self.entries["review"])
-        self.assertIn("third option", self.entries["debate"])
+        self.assertIn("counter-hypotheses", self.entries["tj-review"])
+        self.assertIn("Zero findings", self.entries["tj-review"])
+        self.assertIn("third option", self.entries["tj-debate"])
 
     def test_optional_integration_into_outer_loop(self):
         loop = (SKILLS / "general-purpose-loop" / "references" / "cycle.md").read_text(encoding="utf-8")
-        self.assertIn("(../../debate/SKILL.md)", loop)
-        self.assertIn("(../../review/SKILL.md)", loop)
+        self.assertIn("(../../tj-debate/SKILL.md)", loop)
+        self.assertIn("(../../tj-review/SKILL.md)", loop)
         self.assertIn("optionally use", loop)
 
     def test_portability(self):

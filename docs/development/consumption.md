@@ -36,7 +36,7 @@ In the authorized consumer's `rulesync.jsonc`, declare selected assets (replace 
   "sources": [
     {
       "source": "rwerwer1r/catalog@REVISION:src/skills/rulesync",
-      "skills": ["general-purpose-loop", "review", "debate"],
+      "skills": ["general-purpose-loop", "tj-review", "tj-debate"],
       "rulesPath": "src/rules/rulesync",
       "rules": ["repository-workflow"]
     }
@@ -69,7 +69,7 @@ For the type/vendor layout, migrate `src/rulesync/skills/` to `src/skills/rulesy
 
 ## Review and debate migration
 
-`self-review` and `self-debate` are replaced by `review` and `debate`. Select the new Skill names in Rulesync sources and replace direct entrypoint links. The two-role procedures now live entirely in their respective SKILL.md files; old stage references are retired. Reinstall and regenerate at a reviewed revision; inspect the lockfile and remove obsolete generated copies after confirming the replacements. Retain the previous pin if a consumer still requires the old names.
+`self-review` and `self-debate` are replaced by `tj-review` and `tj-debate`. Select the new Skill names in Rulesync sources and replace direct entrypoint links. The two-role procedures now live entirely in their respective SKILL.md files; old stage references are retired. Reinstall and regenerate at a reviewed revision; inspect the lockfile and remove obsolete generated copies after confirming the replacements. Retain the previous pin if a consumer still requires the old names.
 
 ## Navigation and Skill reference path migration
 

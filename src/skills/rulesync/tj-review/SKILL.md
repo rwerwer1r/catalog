@@ -1,5 +1,5 @@
 ---
-name: review
+name: tj-review
 description: Use when reviewing artifacts or results for defects, including self-review and adversarial review.
 ---
 

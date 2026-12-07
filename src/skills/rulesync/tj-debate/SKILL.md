@@ -1,5 +1,5 @@
 ---
-name: debate
+name: tj-debate
 description: Use when examining competing claims or choices through opposing hypotheses, including self-debate.
 ---
 
