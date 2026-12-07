@@ -7,7 +7,7 @@ from pathlib import Path
 
 
 ROOT = Path(__file__).resolve().parents[2]
-SKILLS = ROOT / "src" / "rulesync" / "skills"
+SKILLS = ROOT / "src" / "skills" / "rulesync"
 
 
 class PerspectiveContracts(unittest.TestCase):
