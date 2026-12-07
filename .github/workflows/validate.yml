@@ -26,6 +26,9 @@ jobs:
           npx --yes rulesync@43.20.0 generate
           git diff --exit-code -- AGENTS.md
           test -z "$(git status --porcelain)"
+          test ! -e .agents/skills/general-purpose-loop/SKILL.md
+          test ! -e .github/skills/general-purpose-loop/SKILL.md
+          test ! -e .agents/rules/repository-workflow.md
           consumer="$(mktemp -d)"
           trap 'rm -rf "$consumer"' EXIT
           cp rulesync.jsonc "$consumer/"
@@ -43,8 +46,10 @@ jobs:
             for skill in .rulesync/skills/*; do
               name="$(basename "$skill")"
               test -f ".agents/skills/$name/SKILL.md"
+              test -f ".github/skills/$name/SKILL.md"
               if test -d "$skill/references"; then
                 diff -r "$skill/references" ".agents/skills/$name/references"
+                diff -r "$skill/references" ".github/skills/$name/references"
               fi
             done
           )
